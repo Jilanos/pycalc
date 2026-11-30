@@ -8,7 +8,7 @@
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:59:13
+> Indicators reviewed: 2026-11-30 16:03:26
 > Owner: Paul
 
 # AI Context
@@ -53,3 +53,9 @@
 # Delivery
 - Ghost pills include icons, hover fill, focus outlines, Space/Enter activation and delayed tooltips. Two columns at 420px, four at wider console widths; Stop uses red and follows computation state.
 - Validation: Windows 57 tests passed, including responsive layout, focus/tooltip lifecycle and interruption; Linux 51 passed; Ruff/i18n passed.
+
+# Tasks
+- `task_002_deliver_pycalc_v1_1`
+
+# Notes
+- Task `task_002_deliver_pycalc_v1_1` was finished via `logics-manager flow finish task` on 2026-11-30.

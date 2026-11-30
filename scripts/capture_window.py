@@ -1,12 +1,23 @@
 """Capture the actual Windows calculator using PrintWindow."""
 
+import argparse
 import ctypes
 import subprocess
+import tempfile
 from pathlib import Path
 
+from pycalc.storage import Store
 from pycalc.ui import Calculator
 
-app = Calculator()
+parser = argparse.ArgumentParser()
+parser.add_argument("--theme", choices=("light", "dark"), default="dark")
+parser.add_argument("--help-panel", action="store_true")
+parser.add_argument("--output", default="docs/pycalc-windows.png")
+args = parser.parse_args()
+temporary = tempfile.TemporaryDirectory(prefix="pycalc-capture-")
+app = Calculator(store=Store(temporary.name))
+app.theme.set(args.theme)
+app.apply_theme()
 app.geometry("420x560+100+100")
 app.append(">>> sqrt(2)*pi\n", "input")
 app.append("4.442882938158366\n", "result")
@@ -31,7 +42,7 @@ def capture():
             "-Handle",
             str(handle),
             "-OutputPath",
-            str(root / "docs/pycalc-windows.png"),
+            str(root / args.output),
         ],
     )
 
@@ -39,10 +50,20 @@ def capture():
         if process.poll() is None:
             app.after(100, finished)
         else:
+            if process.returncode:
+                app.close()
+                raise RuntimeError("Window capture failed")
             app.close()
 
     app.after(100, finished)
 
 
-app.after(1500, capture)
+def prepare():
+    if args.help_panel:
+        app.toggle_help()
+    app.after(1500, capture)
+
+
+app.after(500, prepare)
 app.mainloop()
+temporary.cleanup()

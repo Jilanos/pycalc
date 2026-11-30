@@ -29,3 +29,36 @@ interruption et fenêtre toujours au premier plan sont disponibles.
   Windows onefile/windowed, icône et ressources embarquées. Pas de pip au runtime.
 - Travail sur `main`, un commit local après chaque item ; aucun push.
   La dérogation du propriétaire autorise l’enchaînement du plan complet.
+
+## v1.1 — 30 novembre 2026
+
+- Sélecteur soleil/lune, utilisable au clic et avec Espace ; thème sauvegardé.
+  Les couleurs des saisies, résultats et erreurs suivent le thème immédiatement.
+- Panneau d’aide à droite, ouvert par Help ou F1, avec recherche, sections et
+  insertion de l’exemple dans l’éditeur. Les **39 exemples** couvrent tous les
+  sujets demandés et passent chacun dans une session moteur neuve.
+- Boutons Clear, Copy, Reset et Stop arrondis, contour fin, icône, survol,
+  focus clavier et infobulles. Deux colonnes à 420 px, quatre sur une fenêtre
+  plus large. Stop rouge actif pendant le calcul uniquement.
+- Exécutable reconstruit avec le script existant et Windows Python **3.14.7** :
+  `dist/PyCalc.exe`, également dans `C:\Users\Paul\dev\pycalc-build\dist\PyCalc.exe`.
+  Taille : **13 186 904 octets (12,58 Mio)**. Fenêtre visible en **1,035 s** ;
+  lancement/calcul/arrêt headless : **1,176 s**. Mesures locales uniques,
+  extraction onefile comprise.
+- Smoke test sans Python dans le PATH réussi : `sqrt(2)*pi` retourne
+  **4.442882938158366**, sortie et fichier UTF-8 vérifiés ; division par zéro
+  retourne le code 1 ; fenêtre réelle ouverte puis fermée avec réglages sauvés.
+  Preuves : `docs/build-windows.json` et `docs/build-windows.log`.
+- Windows : **57 tests réussis**, dont widgets, persistance du thème,
+  recherche/insertion/F1, largeur avec DPI Windows, focus/infobulles et Stop.
+  Linux : **51 tests réussis**, tests Tk ignorés car Tk absent.
+  Ruff, formatage, contrat de langue et validations Logics passent.
+- Captures réelles avec panneau ouvert, vérifiées visuellement :
+  `docs/pycalc-v1.1-light.png` et `docs/pycalc-v1.1-dark.png`.
+  README et script de capture mis à jour ; captures avec réglages temporaires.
+- À vérifier manuellement par Paul : confort des deux thèmes sur son écran,
+  navigation physique Tab/Espace/F1 et saisie Shift+Enter, agrément des
+  infobulles, redimensionnement et déplacement entre écrans à DPI différents,
+  presse-papiers vers une autre application, double-clic de l’exe dans l’Explorateur.
+- Quatre items livrés dans l’ordre, un commit local par item sur `main`.
+  Aucun remote, aucun push. Dérogation propriétaire appliquée à toute la v1.1.

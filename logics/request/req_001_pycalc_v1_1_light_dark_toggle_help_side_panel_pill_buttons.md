@@ -1,18 +1,20 @@
 ## req_001_pycalc_v1_1_light_dark_toggle_help_side_panel_pill_buttons - PyCalc v1.1: light/dark toggle, help side panel, pill buttons
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Draft
+> Status: Done
 > Understanding: 90%
 > Confidence: 85%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence and linked backlog/task references when you edit this doc.
+> Owner: Paul
+> Indicators reviewed: 2026-11-30 16:03:25
 
 # AI Context
-- Summary: (unfilled: replace before this doc is used)
+- Summary: Owner-requested theme choice, discoverable calculation examples and ghost pill actions.
 - Keywords: pycalc, light, dark, toggle, help, side, panel, pill, buttons
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: implementing or verifying the v1.1 delivery.
+- Skip when: investigating unrelated engine or packaging changes.
 
 # Needs
 - Switch between light and dark themes with a clickable slider showing a sun and a moon.
@@ -55,4 +57,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

@@ -1,9 +1,11 @@
 # PyCalc
 
-A pocket Python console for engineering calculations. Dark CustomTkinter window,
+A pocket Python console for engineering calculations. Light/dark CustomTkinter window,
 Python console semantics, persistent input history, and a standalone Windows exe.
 
-![PyCalc on Windows](docs/pycalc-windows.png)
+![PyCalc v1.1 dark with help](docs/pycalc-v1.1-dark.png)
+
+![PyCalc v1.1 light with help](docs/pycalc-v1.1-light.png)
 
 ## Use
 
@@ -27,16 +29,30 @@ immediately. Imports of bundled modules work normally.
 | Up / Down | Recall history on the first / last editor line; Down restores the draft |
 | Ctrl+C during evaluation / Stop | Request interruption |
 | Clear | Clear displayed output; keep variables and history |
-| Copy result | Copy the last expression's `repr` |
+| Copy | Copy the last expression's `repr` |
 | Reset | Clear variables and pending blocks; restore preloaded names |
+| Sun/moon slider (click or Space) | Switch light/dark; remembered after restart |
+| Help / F1 | Open or close searchable calculation help |
 | Always on top | Keep the window above other applications |
+
+The help panel opens on the right and widens the window by 350 logical pixels.
+Search by topic, syntax or example; click an entry to replace the editor contents
+without running it. All 39 examples are tested in fresh engine sessions. They
+cover arithmetic, roots, rounding, logarithms, trigonometry, constants, integers,
+complex numbers, statistics, reuse, blocks and formatting. Statistics functions
+use the `statistics.` prefix. An unfinished block still needs to be completed or
+Reset before starting an unrelated example.
+
+Action buttons show tooltips on hover or focus; Tab focuses them and Space/Enter
+activates them. Stop is red and enabled during evaluation. At the minimum window
+width they occupy two rows, changing to one row in a wider console.
 
 For a block, submit `def twice(x):`, then `    return x * 2`, then an empty input.
 The prompt changes from `>>>` to `...` until the block is complete. You can also
 compose a block using Shift+Enter, then finish it with an empty submission.
 
 History keeps the last 500 nonempty inputs, removing consecutive duplicates.
-History and window size, position and topmost state are saved in
+History and window size, position, topmost state and theme are saved in
 `%APPDATA%\PyCalc\history.json` and `settings.json`. Variables do not survive a
 restart. Invalid settings/history are ignored; unavailable storage does not
 prevent calculations. Linux source runs use `$XDG_CONFIG_HOME/PyCalc` or
@@ -83,8 +99,15 @@ onefile/windowed, the icon and CustomTkinter assets. Override the destination wi
 `docs/build-windows.json` and `docs/build-windows.log`.
 The smoke test removes Python from PATH, checks `sqrt(2)*pi`, an error exit,
 and real GUI startup/clean shutdown. Measurements include onefile extraction.
-To refresh the Windows screenshot, run `uv run python scripts\capture_window.py`
-from the Windows build folder.
+To refresh the Windows screenshots, run from the Windows build folder:
+
+```powershell
+uv run python scripts/capture_window.py --theme dark --help-panel --output docs/pycalc-v1.1-dark.png
+uv run python scripts/capture_window.py --theme light --help-panel --output docs/pycalc-v1.1-light.png
+```
+
+Copy the PNG files back to this checkout. Captures use temporary settings and do
+not change your saved theme or window position.
 
 ## Limits
 

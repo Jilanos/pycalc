@@ -4,7 +4,7 @@
 > Status: In progress
 > Understanding: 100%
 > Confidence: 95%
-> Progress: 40%
+> Progress: 90%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
@@ -48,7 +48,7 @@
 - (no validation recorded yet)
 
 # Report
-- Not started.
+- Implementation and Windows verification complete. Publication is the remaining step.
 
 # Links
 - Request: `req_003_pycalc_v1_3_visual_polish_and_windows_release`
@@ -63,3 +63,10 @@
 - Rounded cached canvas geometry, vector icon concepts, title-bar icon, client-only DPI capture and per-user installer implemented.
 - First Windows build passed 63 tests, Ruff and frozen smoke without Python on PATH. All four client captures inspected; visual review corrected the effective corner radius before the final build.
 - A selected for blue/yellow contrast; seven ICO sizes from 16 to 256px are retained for every variant.
+
+# Wave 2
+- Final Windows build: 63 tests and frozen smoke passed. Installed copy smoke passed with matching SHA256 17302e6ea6aba1fe587fe505bffc16dcc168b7f82b4d1c5ba9833b42d3cad67e.
+- All four final client captures inspected. Icon A and extracted executable icon inspected; all three multi-size ICO files verified.
+- Warm panel maximum: 42.26ms consecutive, 80.16ms with 200ms idle. Raw samples in docs/panel-performance-v1.3*.json.
+- README rewritten for users; reproduction and evidence in docs/windows-development.md and docs/v1.3-validation.md.
+- Actual Start menu icon cache remains a visual owner check. Target/icon/hash checks pass.

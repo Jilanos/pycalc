@@ -1,0 +1,14 @@
+{
+  "exe": "%LOCALAPPDATA%/Programs/PyCalc/PyCalc.exe",
+  "size_bytes": 20825988,
+  "size_mib": 19.86,
+  "sha256": "17302e6ea6aba1fe587fe505bffc16dcc168b7f82b4d1c5ba9833b42d3cad67e",
+  "eval_start_to_exit_seconds": 1.355,
+  "gui_visible_seconds": 1.069,
+  "smoke_expression": "sqrt(2)*pi",
+  "smoke_result": "4.442882938158366",
+  "error_exit_test": "passed (ZeroDivisionError, exit 1)",
+  "gui_start_and_close": "passed",
+  "python_on_path": false,
+  "measurement": "single local run; onefile extraction included"
+}

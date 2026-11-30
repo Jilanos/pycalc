@@ -118,3 +118,32 @@ def test_theme_click_keyboard_and_restart(app):
         assert other.theme.get() == "light"
     finally:
         other.close()
+
+
+def test_help_search_insert_and_toggle(app):
+    app.deiconify()
+    app.geometry("420x560")
+    app.update()
+    app.help_button.invoke()
+    app.update()
+    assert app.help_panel is not None
+    assert app.geometry().startswith("770x560")
+    app.help_search.insert(0, "ASIN")
+    app.render_help()
+    assert len(app.help_matches) == 1
+    entry = app.help_matches[0]
+    app.input.insert("1.0", "old draft")
+    app.insert_help(entry)
+    assert app.input.get("1.0", "end-1c") == entry["example"]
+    app.busy = True
+    app.insert_help({"example": "ignored"})
+    assert app.input.get("1.0", "end-1c") == entry["example"]
+    app.busy = False
+    app.help_search.delete(0, "end")
+    app.help_search.insert(0, "no such topic")
+    app.render_help()
+    assert app.help_matches == []
+    app.event_generate("<F1>")
+    app.update()
+    assert app.help_panel is None
+    assert app.geometry().startswith("420x560")

@@ -11,5 +11,10 @@
   "state_more": "… Complete the block, then submit an empty line",
   "state_clipboard": "Result copied",
   "state_clipboard_error": "Clipboard unavailable",
-  "state_reset": "Session reset"
+  "state_reset": "Session reset",
+  "action_help": "Help · F1",
+  "help_title": "Calculation help",
+  "help_search": "Search syntax or topic…",
+  "help_empty": "No matching examples",
+  "help_hint": "Click an example to replace the editor contents."
 }

@@ -4,7 +4,7 @@
 > Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 25%
+> Progress: 50%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
@@ -22,7 +22,7 @@
 
 # Plan
 - [x] 1. Theme slider.
-- [ ] 2. Help side panel.
+- [x] 2. Help side panel.
 - [ ] 3. Pill buttons.
 - [ ] 4. Rebuild, screenshots and docs.
 - [ ] ADR 009 checkpoint: update affected Logics docs during each meaningful wave and leave the repo commit-ready.
@@ -61,3 +61,6 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Wave 2
+- Item 008: 39 examples tested in fresh engine sessions; insertion, search, F1 and width restoration passed on Windows (56 tests).

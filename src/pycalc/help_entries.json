@@ -1,0 +1,236 @@
+[
+  {
+    "section": "Arithmetic",
+    "syntax": "+  -  *  /",
+    "explanation": "Add, subtract, multiply, divide.",
+    "example": "(12 + 3 - 1) * 2 / 7"
+  },
+  {
+    "section": "Arithmetic",
+    "syntax": "//  %",
+    "explanation": "Whole quotient and remainder.",
+    "example": "(17 // 5, 17 % 5)"
+  },
+  {
+    "section": "Arithmetic",
+    "syntax": "**  pow(x, n)",
+    "explanation": "Raise to a power.",
+    "example": "(2**8, pow(2, 8))"
+  },
+  {
+    "section": "Arithmetic",
+    "syntax": "divmod(x, y)",
+    "explanation": "Return quotient and remainder.",
+    "example": "divmod(17, 5)"
+  },
+  {
+    "section": "Arithmetic",
+    "syntax": "( ) and precedence",
+    "explanation": "Powers, then products, then sums.",
+    "example": "2 + 3 * 4**2"
+  },
+  {
+    "section": "Arithmetic",
+    "syntax": "1e-3  1_000",
+    "explanation": "Scientific notation and digit separators.",
+    "example": "1_000 * 1e-3"
+  },
+  {
+    "section": "Roots and powers",
+    "syntax": "sqrt(x)",
+    "explanation": "Square root.",
+    "example": "sqrt(81)"
+  },
+  {
+    "section": "Roots and powers",
+    "syntax": "cbrt(x)",
+    "explanation": "Cube root, including negative values.",
+    "example": "cbrt(-27)"
+  },
+  {
+    "section": "Roots and powers",
+    "syntax": "x**(1/n)",
+    "explanation": "Nth root of a positive number.",
+    "example": "32**(1/5)"
+  },
+  {
+    "section": "Roots and powers",
+    "syntax": "exp(x)",
+    "explanation": "Exponential, e to the power x.",
+    "example": "exp(2)"
+  },
+  {
+    "section": "Rounding",
+    "syntax": "abs(x)",
+    "explanation": "Absolute value.",
+    "example": "abs(-12.5)"
+  },
+  {
+    "section": "Rounding",
+    "syntax": "round(x, n)",
+    "explanation": "Round to n decimal places.",
+    "example": "round(3.14159, 3)"
+  },
+  {
+    "section": "Rounding",
+    "syntax": "floor(x)  ceil(x)  trunc(x)",
+    "explanation": "Round down, up, or toward zero.",
+    "example": "(floor(-2.7), ceil(-2.7), trunc(-2.7))"
+  },
+  {
+    "section": "Logarithms",
+    "syntax": "log(x)",
+    "explanation": "Natural logarithm.",
+    "example": "log(e**2)"
+  },
+  {
+    "section": "Logarithms",
+    "syntax": "log10(x)  log2(x)",
+    "explanation": "Base 10 and base 2 logarithms.",
+    "example": "(log10(1000), log2(256))"
+  },
+  {
+    "section": "Logarithms",
+    "syntax": "log(x, base)",
+    "explanation": "Logarithm in a chosen base.",
+    "example": "log(81, 3)"
+  },
+  {
+    "section": "Trigonometry",
+    "syntax": "sin(x)  cos(x)  tan(x)",
+    "explanation": "Angles are in radians.",
+    "example": "(sin(pi/6), cos(pi/3), tan(pi/4))"
+  },
+  {
+    "section": "Trigonometry",
+    "syntax": "asin(x)  acos(x)  atan(x)",
+    "explanation": "Inverse functions return radians.",
+    "example": "(asin(0.5), acos(0.5), atan(1))"
+  },
+  {
+    "section": "Trigonometry",
+    "syntax": "atan2(y, x)",
+    "explanation": "Angle of a point with quadrant.",
+    "example": "atan2(1, -1)"
+  },
+  {
+    "section": "Trigonometry",
+    "syntax": "hypot(x, y)",
+    "explanation": "Length of a right triangle.",
+    "example": "hypot(3, 4)"
+  },
+  {
+    "section": "Trigonometry",
+    "syntax": "degrees(x)  radians(x)",
+    "explanation": "Convert radians and degrees.",
+    "example": "(degrees(pi), radians(180))"
+  },
+  {
+    "section": "Trigonometry",
+    "syntax": "sin(radians(angle))",
+    "explanation": "Use a degree angle in a trig function.",
+    "example": "sin(radians(30))"
+  },
+  {
+    "section": "Constants",
+    "syntax": "pi  e  tau  inf",
+    "explanation": "Circle, exponential and infinity constants.",
+    "example": "(pi, e, tau, inf)"
+  },
+  {
+    "section": "Integers",
+    "syntax": "factorial(n)",
+    "explanation": "Product of integers from 1 to n.",
+    "example": "factorial(6)"
+  },
+  {
+    "section": "Integers",
+    "syntax": "comb(n, k)  perm(n, k)",
+    "explanation": "Combinations and ordered selections.",
+    "example": "(comb(10, 3), perm(10, 3))"
+  },
+  {
+    "section": "Integers",
+    "syntax": "gcd(a, b)  lcm(a, b)",
+    "explanation": "Greatest divisor and least multiple.",
+    "example": "(gcd(18, 24), lcm(18, 24))"
+  },
+  {
+    "section": "Integers",
+    "syntax": "isqrt(n)",
+    "explanation": "Integer part of the square root.",
+    "example": "isqrt(99)"
+  },
+  {
+    "section": "Complex numbers",
+    "syntax": "1j  a+bj",
+    "explanation": "Use j for the imaginary unit.",
+    "example": "(3+4j) * 1j"
+  },
+  {
+    "section": "Complex numbers",
+    "syntax": "cmath.sqrt(x)",
+    "explanation": "Complex square root.",
+    "example": "cmath.sqrt(-1)"
+  },
+  {
+    "section": "Complex numbers",
+    "syntax": "abs(z)  cmath.phase(z)",
+    "explanation": "Magnitude and phase in radians.",
+    "example": "(abs(3+4j), cmath.phase(3+4j))"
+  },
+  {
+    "section": "Statistics",
+    "syntax": "statistics.mean(values)",
+    "explanation": "Arithmetic average.",
+    "example": "statistics.mean([2, 4, 9])"
+  },
+  {
+    "section": "Statistics",
+    "syntax": "statistics.median(values)",
+    "explanation": "Middle value.",
+    "example": "statistics.median([2, 4, 9])"
+  },
+  {
+    "section": "Statistics",
+    "syntax": "statistics.stdev(values)",
+    "explanation": "Sample standard deviation; at least 2 values.",
+    "example": "statistics.stdev([2, 4, 9])"
+  },
+  {
+    "section": "Statistics",
+    "syntax": "sum  min  max",
+    "explanation": "Total, smallest and largest list values.",
+    "example": "(sum([2, 4, 9]), min([2, 4, 9]), max([2, 4, 9]))"
+  },
+  {
+    "section": "Reuse and blocks",
+    "syntax": "_",
+    "explanation": "Reuse the last expression result.",
+    "example": "6 * 7\n_ / 2"
+  },
+  {
+    "section": "Reuse and blocks",
+    "syntax": "name = value",
+    "explanation": "Save values in session variables.",
+    "example": "voltage = 48\ncurrent = 12.5\nvoltage * current"
+  },
+  {
+    "section": "Reuse and blocks",
+    "syntax": "Shift+Enter: newline",
+    "explanation": "Compose a block; Enter runs, empty Enter finishes.",
+    "example": "for n in range(3):\n    print(n**2)\n"
+  },
+  {
+    "section": "Number formatting",
+    "syntax": "f\"{x:.3f}\"",
+    "explanation": "Display exactly three decimal places.",
+    "example": "x = pi\nf\"{x:.3f}\""
+  },
+  {
+    "section": "Number formatting",
+    "syntax": "round(x, n)",
+    "explanation": "Return a rounded number.",
+    "example": "round(pi, 3)"
+  }
+]

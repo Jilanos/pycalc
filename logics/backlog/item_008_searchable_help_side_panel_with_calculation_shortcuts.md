@@ -1,14 +1,15 @@
 ## item_008_searchable_help_side_panel_with_calculation_shortcuts - Searchable help side panel with calculation shortcuts
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
+> Status: Done
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 25%
+> Progress: 100%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:56:29
+> Indicators reviewed: 2026-11-30 15:56:59
+> Owner: Paul
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -48,3 +49,7 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Delivery
+- Searchable grouped right panel, F1/header toggle, click-to-replace editor, 39 independent examples covering AC2. Window returns to its original logical width, including Windows DPI scaling.
+- Validation: Windows 56 tests passed; Linux 51 passed (Tk unavailable); Ruff and i18n passed.

@@ -2,6 +2,7 @@
 
 import json
 import queue
+import re
 import threading
 import tkinter as tk
 from importlib.resources import files
@@ -12,6 +13,18 @@ from pycalc.engine import Session
 from pycalc.storage import Store
 
 COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="utf-8"))
+
+
+HELP_ENTRIES = json.loads(
+    files("pycalc").joinpath("help_entries.json").read_text(encoding="utf-8")
+)
+
+
+def search_help(query):
+    query = query.strip().casefold()
+    return [
+        entry for entry in HELP_ENTRIES if query in " ".join(entry.values()).casefold()
+    ]
 
 
 class Calculator(ctk.CTk):
@@ -44,6 +57,12 @@ class Calculator(ctk.CTk):
         self.theme_switch.pack(side="left")
         self.theme_switch._canvas.configure(takefocus=1)
         self.theme_switch._canvas.bind("<space>", self.toggle_theme)
+        self.help_button = ctk.CTkButton(
+            self.header, text=COPY["action_help"], width=92, command=self.toggle_help
+        )
+        self.help_button.pack(side="right")
+        self.help_panel = None
+        self.bind("<F1>", self.toggle_help)
         font = ("Consolas", 14)
         self.output = ctk.CTkTextbox(self, font=font, wrap="word")
         self.output.grid(row=1, column=0, sticky="nsew", padx=12, pady=(12, 6))
@@ -95,6 +114,82 @@ class Calculator(ctk.CTk):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.after(30, self.poll)
         self.after(100, self.input.focus_set)
+
+    def toggle_help(self, event=None):
+        if self.help_panel is not None:
+            self.minsize(420, 400)
+            self.help_panel.destroy()
+            self.help_panel = None
+            self.geometry(self.resized_geometry(-350))
+            self.input.focus_set()
+        else:
+            self.geometry(self.resized_geometry(350))
+            self.help_panel = ctk.CTkFrame(self, width=338)
+            self.help_panel.grid(
+                row=0, column=1, rowspan=7, sticky="nsew", padx=(0, 12), pady=10
+            )
+            self.help_panel.grid_columnconfigure(0, weight=1)
+            self.help_panel.grid_rowconfigure(3, weight=1)
+            ctk.CTkLabel(
+                self.help_panel, text=COPY["help_title"], font=("Segoe UI", 18, "bold")
+            ).grid(row=0, column=0, padx=12, pady=8, sticky="w")
+            self.help_search = ctk.CTkEntry(
+                self.help_panel, placeholder_text=COPY["help_search"]
+            )
+            self.help_search.grid(row=1, column=0, sticky="ew", padx=12)
+            self.help_search.bind("<KeyRelease>", self.render_help)
+            ctk.CTkLabel(self.help_panel, text=COPY["help_hint"], wraplength=300).grid(
+                row=2, column=0, padx=12, pady=4
+            )
+            self.help_list = ctk.CTkScrollableFrame(self.help_panel, width=310)
+            self.help_list.grid(row=3, column=0, sticky="nsew", padx=8, pady=(0, 8))
+            self.help_list.grid_columnconfigure(0, weight=1)
+            self.render_help()
+            self.help_search.focus_set()
+            self.minsize(770, 400)
+        if self.help_panel is None:
+            self.minsize(420, 400)
+        return "break"
+
+    def render_help(self, event=None):
+        for widget in self.help_list.winfo_children():
+            widget.destroy()
+        section = None
+        self.help_matches = search_help(self.help_search.get())
+        row = 0
+        for entry in self.help_matches:
+            if section != entry["section"]:
+                section = entry["section"]
+                ctk.CTkLabel(
+                    self.help_list, text=section, font=("Segoe UI", 14, "bold")
+                ).grid(row=row, column=0, sticky="w", pady=(8, 2))
+                row += 1
+            button = ctk.CTkButton(
+                self.help_list,
+                text=entry["syntax"],
+                anchor="w",
+                command=lambda e=entry: self.insert_help(e),
+            )
+            button.grid(row=row, column=0, sticky="ew", pady=(4, 0))
+            description = entry["explanation"] + "\n" + entry["example"]
+            label = ctk.CTkLabel(
+                self.help_list,
+                text=description,
+                justify="left",
+                anchor="w",
+                wraplength=290,
+            )
+            label.grid(row=row + 1, column=0, sticky="ew", pady=(0, 6))
+            label.bind("<Button-1>", lambda event, e=entry: self.insert_help(e))
+            row += 2
+        if not self.help_matches:
+            ctk.CTkLabel(self.help_list, text=COPY["help_empty"]).grid(row=0, column=0)
+
+    def insert_help(self, entry):
+        if not self.busy:
+            self.input.delete("1.0", "end")
+            self.input.insert("1.0", entry["example"])
+            self.input.focus_set()
 
     def toggle_theme(self, event=None):
         self.theme_switch.toggle()
@@ -203,6 +298,19 @@ class Calculator(ctk.CTk):
             )
             self.input.focus_set()
         self.after(30, self.poll)
+
+    def resized_geometry(self, delta):
+        # CTk geometry uses logical pixels; winfo_width returns DPI-scaled pixels.
+        return re.sub(
+            r"^\d+",
+            lambda match: str(int(match[0]) + delta),
+            self.geometry(),
+        )
+
+    def closed_panel_geometry(self):
+        return (
+            self.geometry() if self.help_panel is None else self.resized_geometry(-350)
+        )
 
     def close(self):
         self.session.interrupt()

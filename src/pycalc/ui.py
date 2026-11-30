@@ -29,28 +29,36 @@ class Calculator(ctk.CTk):
         self.more = False
         self.replies = queue.Queue()
         self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=1)
+        self.header = ctk.CTkFrame(self, fg_color="transparent")
+        self.header.grid(row=0, column=0, sticky="ew", padx=14, pady=(10, 0))
+        self.theme = tk.StringVar(value=settings.get("theme", "dark"))
+        self.theme_switch = ctk.CTkSwitch(
+            self.header,
+            text="☀  /  ☾",
+            variable=self.theme,
+            onvalue="dark",
+            offvalue="light",
+            command=self.apply_theme,
+        )
+        self.theme_switch.pack(side="left")
+        self.theme_switch._canvas.configure(takefocus=1)
+        self.theme_switch._canvas.bind("<space>", self.toggle_theme)
         font = ("Consolas", 14)
         self.output = ctk.CTkTextbox(self, font=font, wrap="word")
-        self.output.grid(row=0, column=0, sticky="nsew", padx=12, pady=(12, 6))
-        for tag, color in (
-            ("input", "#94bfff"),
-            ("result", "#d6f5dc"),
-            ("error", "#ff9797"),
-        ):
-            self.output.tag_config(tag, foreground=color)
+        self.output.grid(row=1, column=0, sticky="nsew", padx=12, pady=(12, 6))
         self.append(COPY["console_welcome"], "result")
         self.prompt = ctk.CTkLabel(self, text=">>>", anchor="w", font=font)
-        self.prompt.grid(row=1, column=0, sticky="ew", padx=14)
+        self.prompt.grid(row=2, column=0, sticky="ew", padx=14)
         self.input = ctk.CTkTextbox(self, height=90, font=font, wrap="none")
-        self.input.grid(row=2, column=0, sticky="ew", padx=12, pady=(0, 6))
+        self.input.grid(row=3, column=0, sticky="ew", padx=12, pady=(0, 6))
         self.input.bind("<Return>", self.on_enter)
         self.input.bind("<Shift-Return>", self.on_newline)
         self.input.bind("<Control-c>", self.on_ctrl_c)
         self.input.bind("<Up>", lambda event: self.recall(-1))
         self.input.bind("<Down>", lambda event: self.recall(1))
         controls = ctk.CTkFrame(self, fg_color="transparent")
-        controls.grid(row=3, column=0, sticky="ew", padx=12)
+        controls.grid(row=4, column=0, sticky="ew", padx=12)
         controls.grid_columnconfigure((0, 1, 2, 3), weight=1)
         self.clear_button = ctk.CTkButton(
             controls, text=COPY["action_clear"], width=70, command=self.clear
@@ -80,12 +88,27 @@ class Calculator(ctk.CTk):
             variable=self.topmost,
             command=self.apply_topmost,
         )
-        self.top_switch.grid(row=4, column=0, sticky="w", padx=14, pady=10)
+        self.top_switch.grid(row=5, column=0, sticky="w", padx=14, pady=10)
         self.status = ctk.CTkLabel(self, text=COPY["state_ready"], anchor="w")
-        self.status.grid(row=5, column=0, sticky="ew", padx=12, pady=(0, 8))
+        self.status.grid(row=6, column=0, sticky="ew", padx=12, pady=(0, 8))
+        self.apply_theme()
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.after(30, self.poll)
         self.after(100, self.input.focus_set)
+
+    def toggle_theme(self, event=None):
+        self.theme_switch.toggle()
+        return "break"
+
+    def apply_theme(self):
+        ctk.set_appearance_mode(self.theme.get())
+        colors = (
+            ("#174a91", "#176334", "#b42323")
+            if self.theme.get() == "light"
+            else ("#94bfff", "#d6f5dc", "#ff9797")
+        )
+        for tag, color in zip(("input", "result", "error"), colors, strict=True):
+            self.output.tag_config(tag, foreground=color)
 
     def append(self, text, tag):
         self.output.configure(state="normal")
@@ -185,7 +208,9 @@ class Calculator(ctk.CTk):
         self.session.interrupt()
         try:
             self.store.save_history(self.history)
-            self.store.save_settings(self.geometry(), self.topmost.get())
+            self.store.save_settings(
+                self.geometry(), self.topmost.get(), self.theme.get()
+            )
         except OSError:
             pass  # Closing must remain possible on a read-only filesystem.
         self.destroy()

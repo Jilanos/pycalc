@@ -65,6 +65,8 @@ class Store:
             settings["geometry"] = geometry
         if isinstance(data.get("topmost"), bool):
             settings["topmost"] = data["topmost"]
+        if data.get("theme") in ("light", "dark"):
+            settings["theme"] = data["theme"]
         return settings
 
     def write(self, name, data):
@@ -81,5 +83,8 @@ class Store:
     def save_history(self, history):
         self.write("history.json", history.entries[-HISTORY_LIMIT:])
 
-    def save_settings(self, geometry, topmost):
-        self.write("settings.json", {"geometry": geometry, "topmost": bool(topmost)})
+    def save_settings(self, geometry, topmost, theme="dark"):
+        self.write(
+            "settings.json",
+            {"geometry": geometry, "topmost": bool(topmost), "theme": theme},
+        )

@@ -1,13 +1,14 @@
 ## item_008_searchable_help_side_panel_with_calculation_shortcuts - Searchable help side panel with calculation shortcuts
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
+> Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 0%
+> Progress: 25%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 15:56:29
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -47,4 +48,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

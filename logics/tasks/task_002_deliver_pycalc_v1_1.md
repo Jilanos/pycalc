@@ -1,13 +1,15 @@
 ## task_002_deliver_pycalc_v1_1 - Deliver PyCalc v1.1
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
+> Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 0%
+> Progress: 25%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
+> Owner: Paul
+> Indicators reviewed: 2026-11-30 15:56:29
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -19,7 +21,7 @@
 - Orchestrate the scaffolded request chain and keep sibling implementation slices linked.
 
 # Plan
-- [ ] 1. Theme slider.
+- [x] 1. Theme slider.
 - [ ] 2. Help side panel.
 - [ ] 3. Pill buttons.
 - [ ] 4. Rebuild, screenshots and docs.
@@ -49,7 +51,7 @@
 - (no validation recorded yet)
 
 # Report
-- Not started.
+- Item 007 delivered: Windows 16 tests passed, Linux 12 passed, Ruff passed.
 
 # Links
 - Request: `req_001_pycalc_v1_1_light_dark_toggle_help_side_panel_pill_buttons`
@@ -59,4 +61,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

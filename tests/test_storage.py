@@ -13,7 +13,11 @@ def test_save_reload_and_cap(tmp_path):
     assert len(history.entries) == HISTORY_LIMIT
     assert history.entries[0] == "12"
     store.save_settings("600x700-40+50", True)
-    assert store.load_settings() == {"geometry": "600x700-40+50", "topmost": True}
+    assert store.load_settings() == {
+        "geometry": "600x700-40+50",
+        "topmost": True,
+        "theme": "dark",
+    }
 
 
 def test_navigation_preserves_draft():
@@ -54,3 +58,12 @@ def test_user_paths(monkeypatch, tmp_path):
     monkeypatch.delenv("APPDATA")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
     assert config_dir() == tmp_path / "xdg/PyCalc"
+
+
+def test_theme_roundtrip_and_invalid_setting(tmp_path):
+    store = Store(tmp_path)
+    for theme in ("light", "dark"):
+        store.save_settings("420x560+0+0", False, theme)
+        assert store.load_settings()["theme"] == theme
+    store.write("settings.json", {"theme": "invalid"})
+    assert "theme" not in store.load_settings()

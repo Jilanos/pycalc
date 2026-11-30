@@ -102,3 +102,19 @@ def test_history_and_settings_across_restart(app):
         assert "NameError" in other.session.push("voltage").error
     finally:
         other.close()
+
+
+def test_theme_click_keyboard_and_restart(app):
+    assert app.theme.get() == "dark"
+    app.theme_switch.toggle()
+    assert app.theme.get() == "light"
+    assert app.output._textbox.tag_cget("error", "foreground") == "#b42323"
+    app.toggle_theme()
+    assert app.theme.get() == "dark"
+    app.theme_switch.toggle()
+    app.store.save_settings("420x560+0+0", False, app.theme.get())
+    other = Calculator(store=app.store)
+    try:
+        assert other.theme.get() == "light"
+    finally:
+        other.close()

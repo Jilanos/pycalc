@@ -1,0 +1,426 @@
+{
+  "budgets": {
+    "max_docs": 32,
+    "max_docs_per_ref": 4
+  },
+  "changed_paths": [],
+  "command": "logics-manager sync context-pack req_000_pycalc_python_console_calculator_as_a_windows_exe item_001_repository_skeleton_with_uv_ruff_and_pytest item_002_interpreter_core_with_python_console_semantics item_003_customtkinter_calculator_window item_004_input_history_and_settings_persistence item_005_windows_exe_build_and_smoke_test item_006_readme_and_usage_guide task_001_deliver_pycalc_v1 --mode summary-only --profile normal --handoff",
+  "companion_docs": [
+    {
+      "kind": "product",
+      "linked_refs": {
+        "item": [
+          "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+          "item_002_interpreter_core_with_python_console_semantics",
+          "item_003_customtkinter_calculator_window",
+          "item_004_input_history_and_settings_persistence",
+          "item_005_windows_exe_build_and_smoke_test",
+          "item_006_readme_and_usage_guide"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/product/prod_001_pycalc_product_brief.md",
+      "ref": "prod_001_pycalc_product_brief",
+      "status": "Proposed",
+      "title": "PyCalc product brief"
+    }
+  ],
+  "docs": [
+    {
+      "ai_context": {
+        "keywords": "pycalc, python, console, calculator, windows, exe",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "request",
+      "linked_refs": {
+        "item": [
+          "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+          "item_002_interpreter_core_with_python_console_semantics",
+          "item_003_customtkinter_calculator_window",
+          "item_004_input_history_and_settings_persistence",
+          "item_005_windows_exe_build_and_smoke_test",
+          "item_006_readme_and_usage_guide"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ]
+      },
+      "path": "logics/request/req_000_pycalc_python_console_calculator_as_a_windows_exe.md",
+      "ref": "req_000_pycalc_python_console_calculator_as_a_windows_exe",
+      "schema_version": "1.0",
+      "status": "Draft",
+      "title": "PyCalc: Python console calculator as a Windows exe"
+    },
+    {
+      "ai_context": {
+        "keywords": "repository, skeleton, ruff, pytest",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_001_repository_skeleton_with_uv_ruff_and_pytest"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/backlog/item_001_repository_skeleton_with_uv_ruff_and_pytest.md",
+      "ref": "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Repository skeleton with uv, ruff and pytest"
+    },
+    {
+      "ai_context": {
+        "keywords": "interpreter, core, python, console, semantics",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_002_interpreter_core_with_python_console_semantics"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/backlog/item_002_interpreter_core_with_python_console_semantics.md",
+      "ref": "item_002_interpreter_core_with_python_console_semantics",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Interpreter core with Python console semantics"
+    },
+    {
+      "ai_context": {
+        "keywords": "customtkinter, calculator, window",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_003_customtkinter_calculator_window"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/backlog/item_003_customtkinter_calculator_window.md",
+      "ref": "item_003_customtkinter_calculator_window",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "CustomTkinter calculator window"
+    },
+    {
+      "ai_context": {
+        "keywords": "deliver, pycalc",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "task",
+      "linked_refs": {
+        "item": [
+          "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+          "item_002_interpreter_core_with_python_console_semantics",
+          "item_003_customtkinter_calculator_window",
+          "item_004_input_history_and_settings_persistence",
+          "item_005_windows_exe_build_and_smoke_test",
+          "item_006_readme_and_usage_guide"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/tasks/task_001_deliver_pycalc_v1.md",
+      "ref": "task_001_deliver_pycalc_v1",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Deliver PyCalc v1"
+    },
+    {
+      "ai_context": {},
+      "execution_table": "",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "product",
+      "linked_refs": {
+        "item": [
+          "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+          "item_002_interpreter_core_with_python_console_semantics",
+          "item_003_customtkinter_calculator_window",
+          "item_004_input_history_and_settings_persistence",
+          "item_005_windows_exe_build_and_smoke_test",
+          "item_006_readme_and_usage_guide"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/product/prod_001_pycalc_product_brief.md",
+      "ref": "prod_001_pycalc_product_brief",
+      "schema_version": "1.0",
+      "status": "Proposed",
+      "title": "PyCalc product brief"
+    },
+    {
+      "ai_context": {
+        "keywords": "input, history, settings, persistence",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_004_input_history_and_settings_persistence"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/backlog/item_004_input_history_and_settings_persistence.md",
+      "ref": "item_004_input_history_and_settings_persistence",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Input history and settings persistence"
+    },
+    {
+      "ai_context": {
+        "keywords": "windows, exe, build, smoke, test",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_005_windows_exe_build_and_smoke_test"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/backlog/item_005_windows_exe_build_and_smoke_test.md",
+      "ref": "item_005_windows_exe_build_and_smoke_test",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Windows exe build and smoke test"
+    },
+    {
+      "ai_context": {
+        "keywords": "readme, usage, guide",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_006_readme_and_usage_guide"
+        ],
+        "prod": [
+          "prod_001_pycalc_product_brief"
+        ],
+        "req": [
+          "req_000_pycalc_python_console_calculator_as_a_windows_exe"
+        ],
+        "task": [
+          "task_001_deliver_pycalc_v1"
+        ]
+      },
+      "path": "logics/backlog/item_006_readme_and_usage_guide.md",
+      "ref": "item_006_readme_and_usage_guide",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "README and usage guide"
+    }
+  ],
+  "estimates": {
+    "char_count": 9010,
+    "companion_doc_count": 1,
+    "doc_count": 9
+  },
+  "generated_at": "2026-11-30T14:10:20Z",
+  "handoff": {
+    "companion_doc_count": 1,
+    "enabled": true,
+    "source_refs": [
+      "req_000_pycalc_python_console_calculator_as_a_windows_exe",
+      "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+      "item_002_interpreter_core_with_python_console_semantics",
+      "item_003_customtkinter_calculator_window",
+      "item_004_input_history_and_settings_persistence",
+      "item_005_windows_exe_build_and_smoke_test",
+      "item_006_readme_and_usage_guide",
+      "task_001_deliver_pycalc_v1"
+    ],
+    "validation_summary_count": 1
+  },
+  "i18n": {
+    "actions": [
+      "Choose the source locale for app-owned user-facing copy.",
+      "Run logics-manager i18n init --source-locale <locale>.",
+      "Route new UI copy through stable semantic keys."
+    ],
+    "applicable": null,
+    "configured": false,
+    "contract_path": "logics/i18n/contract.json",
+    "findings": [],
+    "next_action": "Run logics-manager i18n init --source-locale <locale> for a project that owns user-facing copy.",
+    "ok": true,
+    "state": "absent"
+  },
+  "mode": "summary-only",
+  "profile": "normal",
+  "ref": "req_000_pycalc_python_console_calculator_as_a_windows_exe,item_001_repository_skeleton_with_uv_ruff_and_pytest,item_002_interpreter_core_with_python_console_semantics,item_003_customtkinter_calculator_window,item_004_input_history_and_settings_persistence,item_005_windows_exe_build_and_smoke_test,item_006_readme_and_usage_guide,task_001_deliver_pycalc_v1",
+  "refs": [
+    "req_000_pycalc_python_console_calculator_as_a_windows_exe",
+    "item_001_repository_skeleton_with_uv_ruff_and_pytest",
+    "item_002_interpreter_core_with_python_console_semantics",
+    "item_003_customtkinter_calculator_window",
+    "item_004_input_history_and_settings_persistence",
+    "item_005_windows_exe_build_and_smoke_test",
+    "item_006_readme_and_usage_guide",
+    "task_001_deliver_pycalc_v1"
+  ],
+  "release": {
+    "blocking_reasons": [
+      "Missing logics/release/contract.json."
+    ],
+    "configured": false,
+    "contract_path": "logics/release/contract.json",
+    "guidance": [
+      "Release readiness must come from project-owned evidence, not conversational memory.",
+      "Use release status or validate before preparing or claiming release readiness.",
+      "Publication-oriented actions are explicit operator actions and are separate from safe read/validate actions."
+    ],
+    "next_action": "Run logics-manager release discover --write, then review and promote logics/release/contract.draft.json to logics/release/contract.json.",
+    "publication_actions": [
+      "GitHub release publication",
+      "external publication"
+    ],
+    "required_gates": [],
+    "safe_actions": [
+      "logics-manager release status",
+      "logics-manager release plan <version>",
+      "logics-manager release validate <version>"
+    ],
+    "state": "not_configured",
+    "target_id": null,
+    "target_version": null,
+    "targets": []
+  },
+  "validation_summary": [
+    {
+      "items": [
+        "- (no validation recorded yet)"
+      ],
+      "path": "logics/tasks/task_001_deliver_pycalc_v1.md",
+      "ref": "task_001_deliver_pycalc_v1"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+ "title": "PyCalc: Python console calculator as a Windows exe",
+ "references": ["AGENTS.md", "LOGICS.md"],
+ "request": {
+  "complexity": "Medium",
+  "theme": "Desktop calculator",
+  "needs": [
+   "Type lines of Python like in a Python console to compute things, without opening a Python IDE or terminal.",
+   "Ship it as one Windows .exe that runs on a machine without Python installed.",
+   "Look a little nicer than a plain console: dark theme, readable results, quick history."
+  ],
+  "context": [
+   "Owner decisions (30/11/2026): Python, CustomTkinter UI, interpreter built on code.InteractiveConsole in the same process, math, cmath and statistics preloaded (module names plus `from math import *`), PyInstaller onefile build.",
+   "Writing rules are exactly those of the Python console: expressions echo their repr, assignments are silent, multi-line blocks end on an empty line, imports of bundled modules work, tracebacks show on error, `_` holds the last result.",
+   "The build must run on Windows: Windows Python 3.14 is reachable from WSL through `cmd.exe /c py`; PyInstaller cannot produce a Windows exe from Linux.",
+   "Personal project, code and docs in English, git identity paul.mondou@live.fr, no remote yet. Commit subjects follow `type[SCOPE]: message`."
+  ],
+  "acceptance_criteria": [
+   "AC1: A uv Python project with src layout, ruff and pytest runs green on Linux and Windows, with the interpreter core testable without any GUI.",
+   "AC2: The interpreter core evaluates lines with Python console semantics (echo, silent assignment, multi-line blocks, `_`, imports, tracebacks, captured print output) with math, cmath and statistics preloaded, and stops a runaway evaluation after a configurable time without freezing the app.",
+   "AC3: A CustomTkinter window (dark theme, monospace font, coloured input, result and error lines, input box with Enter to run, Shift+Enter for a new line, clear, copy last result, always-on-top toggle) stays responsive during evaluation and usable at about 420x560 px.",
+   "AC4: Up/Down recall previous inputs; the input history and window settings persist between launches in the user's AppData folder; a reset clears variables without restarting.",
+   "AC5: One script builds PyCalc.exe on Windows with PyInstaller onefile and an icon; a smoke test launches the exe, evaluates `sqrt(2)*pi` and checks the result; exe size and start time are recorded.",
+   "AC6: The README explains install-free use, keyboard shortcuts, preloaded modules, limits (no pip install at runtime) and how to rebuild the exe."
+  ]
+ },
+ "product": {
+  "title": "PyCalc product brief",
+  "overview": "A pocket Python console for quick engineering calculations, as a double-clickable Windows app.",
+  "goals": [
+   "Compute with full Python syntax in seconds, with no IDE and no Python install.",
+   "Keep the exact console semantics the owner already knows.",
+   "Pleasant small window that can stay on top of other apps."
+  ],
+  "non_goals": [
+   "Notebooks, plotting, symbolic maths, unit libraries or numpy in v1.",
+   "Installing packages at runtime.",
+   "macOS or Linux packages."
+  ]
+ },
+ "backlog_items": [
+  {
+   "title": "Repository skeleton with uv, ruff and pytest",
+   "complexity": "Low",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC1"],
+   "problem": ["The repo only holds Logics; there is no Python project to build on."],
+   "scope_in": ["pyproject with uv, src/pycalc package, customtkinter dependency, ruff config, pytest with a first test, .gitignore, commit-msg convention noted in AGENTS.md."],
+   "scope_out": ["Any application code beyond a placeholder entry point."],
+   "acceptance_criteria": ["`uv run pytest` and `uv run ruff check` pass on Linux and through `cmd.exe /c` on Windows Python 3.14."]
+  },
+  {
+   "title": "Interpreter core with Python console semantics",
+   "complexity": "Medium",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC2"],
+   "problem": ["The UI needs a GUI-free engine that behaves exactly like the Python console and never hangs the app."],
+   "scope_in": ["Session class on code.InteractiveConsole: push line, more-input state, stdout/stderr capture, repr echo, `_`, traceback formatting without internal frames, preloaded namespace (math, cmath, statistics, from math import *), reset, evaluation in a worker thread with timeout and interruption."],
+   "scope_out": ["Sandboxing for untrusted code; the user is the only author."],
+   "acceptance_criteria": ["Unit tests cover echo, silent assignment, multi-line def and for blocks, `_`, print capture, SyntaxError and runtime error output, preloaded names, reset, and a `while True: pass` stopped by the timeout with the session still usable."]
+  },
+  {
+   "title": "CustomTkinter calculator window",
+   "complexity": "Medium",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC3"],
+   "problem": ["The engine needs a small, good-looking window to replace a terminal."],
+   "scope_in": ["Dark theme, monospace font, output pane with distinct colours for input, result and error, multi-line input with Enter / Shift+Enter, continuation prompt for blocks, buttons for clear, copy last result, reset, always-on-top toggle, evaluation off the UI thread with a busy indicator."],
+   "scope_out": ["Syntax highlighting while typing and autocompletion (later items if wanted)."],
+   "acceptance_criteria": ["Manual check list run on Windows: each control works, the window stays responsive during a 3 s computation, layout holds at 420x560 px and when resized; screenshot stored in docs/."]
+  },
+  {
+   "title": "Input history and settings persistence",
+   "complexity": "Low",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC4"],
+   "problem": ["Recalling and keeping previous calculations is the main gain over a hand calculator."],
+   "scope_in": ["Up/Down history navigation, history file and settings (size, position, always-on-top) in %APPDATA%/PyCalc with a fallback for Linux tests, history size cap, corrupt-file tolerance."],
+   "scope_out": ["Saving variable values between launches."],
+   "acceptance_criteria": ["Tests cover save, reload, cap and a corrupt file; manual check: history and window position survive a restart."]
+  },
+  {
+   "title": "Windows exe build and smoke test",
+   "complexity": "Medium",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC5"],
+   "problem": ["The app must start with a double click on a machine without Python."],
+   "scope_in": ["Build script callable from WSL (`cmd.exe /c`) that syncs the project to a Windows folder, runs PyInstaller onefile windowed with an .ico and customtkinter assets, outputs dist/PyCalc.exe; headless smoke mode (`PyCalc.exe --eval \"sqrt(2)*pi\"`) used by the smoke test; size and start time recorded in the build log."],
+   "scope_out": ["Code signing, installer, auto-update."],
+   "acceptance_criteria": ["The script produces PyCalc.exe from a clean checkout; the smoke test returns 4.442882938158366; the exe starts on Windows without Python on PATH."]
+  },
+  {
+   "title": "README and usage guide",
+   "complexity": "Low",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC6"],
+   "problem": ["The owner needs a one-page reference for use and rebuild."],
+   "scope_in": ["README: what it is, screenshot, shortcuts, preloaded modules, limits, rebuild steps."],
+   "scope_out": ["Developer docs beyond AGENTS.md."],
+   "acceptance_criteria": ["README matches the shipped shortcuts and build script."]
+  }
+ ],
+ "orchestration_task": {
+  "title": "Deliver PyCalc v1",
+  "plan": [
+   "Item 1: skeleton and tooling.",
+   "Item 2: interpreter core with tests (depends on 1).",
+   "Item 3: CustomTkinter window (depends on 2).",
+   "Item 4: history and persistence (depends on 3).",
+   "Item 5: Windows exe build and smoke test (depends on 3, best after 4).",
+   "Item 6: README (last)."
+  ]
+ },
+ "context_pack": {
+  "out": "logics/context-packs/pycalc_python_console_calculator.json",
+  "mode": "summary-only",
+  "profile": "normal"
+ }
+}

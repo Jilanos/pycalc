@@ -1,14 +1,15 @@
 ## item_004_input_history_and_settings_persistence - Input history and settings persistence
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
-> Understanding: 90%
-> Confidence: 85%
-> Progress: 33%
+> Status: Done
+> Understanding: 100%
+> Confidence: 95%
+> Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:26:45
+> Indicators reviewed: 2026-11-30 15:33:37
+> Owner: Paul
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -48,3 +49,9 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Validation
+- 2026-11-30: `uv run pytest -q`: Linux 10 passed (Tk module skipped), Windows Python 3.14.7 13 passed. Ruff check and format passed.
+- Save/reload, 500-entry cap, duplicates, draft restoration, invalid JSON/UTF-8/types, geometry validation, AppData/XDG paths, real widget history and settings reopening are covered.
+- Windows can adjust the requested window position during mapping; tests persist the actual resulting geometry. Paul will confirm placement visually.
+- Variables deliberately do not persist; file replacement is atomic and storage failures do not prevent use or closing.

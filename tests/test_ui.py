@@ -7,13 +7,14 @@ import pytest
 pytest.importorskip("tkinter")
 import tkinter as tk  # noqa: E402
 
+from pycalc.storage import Store  # noqa: E402
 from pycalc.ui import Calculator  # noqa: E402
 
 
 @pytest.fixture
-def app():
+def app(tmp_path):
     try:
-        window = Calculator()
+        window = Calculator(store=Store(tmp_path))
     except tk.TclError as exc:
         pytest.skip(f"Tk display unavailable: {exc}")
     window.withdraw()
@@ -73,3 +74,31 @@ def test_responsive_during_three_second_computation(app):
     assert ticks and app.busy
     wait(app)
     assert app.status.cget("text").startswith("Ready")
+
+
+def test_history_and_settings_across_restart(app):
+    submit(app, "voltage = 48")
+    wait(app)
+    app.input.insert("1.0", "draft")
+    assert app.recall(-1) == "break"
+    assert app.input.get("1.0", "end-1c") == "voltage = 48"
+    app.recall(1)
+    assert app.input.get("1.0", "end-1c") == "draft"
+    app.deiconify()
+    app.update()
+    app.geometry("600x700+50+60")
+    app.topmost.set(True)
+    app.apply_topmost()
+    app.update()
+    saved_geometry = app.geometry()
+    assert saved_geometry.startswith("600x700")
+    app.store.save_settings(saved_geometry, app.topmost.get())
+    other = Calculator(store=app.store)
+    other.withdraw()
+    try:
+        assert other.history.entries == ["voltage = 48"]
+        assert other.topmost.get()
+        assert saved_geometry == app.store.load_settings()["geometry"]
+        assert "NameError" in other.session.push("voltage").error
+    finally:
+        other.close()

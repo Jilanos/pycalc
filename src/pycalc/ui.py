@@ -9,16 +9,20 @@ from importlib.resources import files
 import customtkinter as ctk
 
 from pycalc.engine import Session
+from pycalc.storage import Store
 
 COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="utf-8"))
 
 
 class Calculator(ctk.CTk):
-    def __init__(self):
+    def __init__(self, store=None):
         ctk.set_appearance_mode("dark")
         super().__init__()
         self.title(COPY["app_title"])
-        self.geometry("420x560")
+        self.store = store if store is not None else Store()
+        self.history = self.store.load_history()
+        settings = self.store.load_settings()
+        self.geometry(settings.get("geometry", "420x560"))
         self.minsize(420, 400)
         self.session = Session()
         self.busy = False
@@ -43,6 +47,8 @@ class Calculator(ctk.CTk):
         self.input.bind("<Return>", self.on_enter)
         self.input.bind("<Shift-Return>", self.on_newline)
         self.input.bind("<Control-c>", self.on_ctrl_c)
+        self.input.bind("<Up>", lambda event: self.recall(-1))
+        self.input.bind("<Down>", lambda event: self.recall(1))
         controls = ctk.CTkFrame(self, fg_color="transparent")
         controls.grid(row=3, column=0, sticky="ew", padx=12)
         controls.grid_columnconfigure((0, 1, 2, 3), weight=1)
@@ -66,7 +72,8 @@ class Calculator(ctk.CTk):
             (self.clear_button, self.copy_button, self.reset_button, self.stop_button)
         ):
             button.grid(row=0, column=column, padx=2)
-        self.topmost = tk.BooleanVar(value=False)
+        self.topmost = tk.BooleanVar(value=settings.get("topmost", False))
+        self.apply_topmost()
         self.top_switch = ctk.CTkSwitch(
             self,
             text=COPY["setting_topmost"],
@@ -110,6 +117,18 @@ class Calculator(ctk.CTk):
     def apply_topmost(self):
         self.attributes("-topmost", self.topmost.get())
 
+    def recall(self, delta):
+        if self.busy:
+            return "break"
+        line = int(self.input.index("insert").split(".")[0])
+        last_line = int(self.input.index("end-1c").split(".")[0])
+        if (delta < 0 and line != 1) or (delta > 0 and line != last_line):
+            return None
+        value = self.history.move(delta, self.input.get("1.0", "end-1c"))
+        self.input.delete("1.0", "end")
+        self.input.insert("1.0", value)
+        return "break"
+
     def on_newline(self, event=None):
         self.input.insert("insert", "\n")
         return "break"
@@ -124,6 +143,11 @@ class Calculator(ctk.CTk):
         if self.busy:
             return "break"
         source = self.input.get("1.0", "end-1c")
+        self.history.add(source)
+        try:
+            self.store.save_history(self.history)
+        except OSError:
+            pass  # Keep calculating even if the settings directory is unavailable.
         self.input.delete("1.0", "end")
         self.append(("... " if self.more else ">>> ") + source + "\n", "input")
         self.busy = True
@@ -159,4 +183,9 @@ class Calculator(ctk.CTk):
 
     def close(self):
         self.session.interrupt()
+        try:
+            self.store.save_history(self.history)
+            self.store.save_settings(self.geometry(), self.topmost.get())
+        except OSError:
+            pass  # Closing must remain possible on a read-only filesystem.
         self.destroy()

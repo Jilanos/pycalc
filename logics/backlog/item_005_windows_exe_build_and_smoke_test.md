@@ -1,10 +1,10 @@
 ## item_005_windows_exe_build_and_smoke_test - Windows exe build and smoke test
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
+> Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 0%
+> Progress: 33%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.

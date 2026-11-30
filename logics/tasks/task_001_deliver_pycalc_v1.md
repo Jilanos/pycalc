@@ -4,12 +4,12 @@
 > Status: In progress
 > Understanding: 100%
 > Confidence: 95%
-> Progress: 17%
+> Progress: 33%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
 > Owner: Paul
-> Indicators reviewed: 2026-11-30 15:26:45
+> Indicators reviewed: 2026-11-30 15:30:38
 
 # AI Context
 - Summary: Deliver six ordered slices, committing each validated item.
@@ -22,7 +22,7 @@
 
 # Plan
 - [x] 1. Item 1: skeleton and tooling.
-- [ ] 2. Item 2: interpreter core with tests (depends on 1).
+- [x] 2. Item 2: interpreter core with tests (depends on 1).
 - [ ] 3. Item 3: CustomTkinter window (depends on 2).
 - [ ] 4. Item 4: history and persistence (depends on 3).
 - [ ] 5. Item 5: Windows exe build and smoke test (depends on 3, best after 4).
@@ -54,13 +54,14 @@
 - request-AC6 -> `item_006_readme_and_usage_guide`. Proof deferred to slice closeout.
 
 # Validation
+- Item 002: interpreter delivered; 6 tests passed on Linux and Windows, including timeout and interruption recovery.
 - Item 001, 2026-11-30: `uv sync --locked --all-groups`, `uv run pytest` (1 passed), `uv run ruff check` and `uv run ruff format --check` passed on Linux Python 3.14.4.
 - Same checks passed through `cmd.exe /c` in the Windows build folder with Windows Python 3.14.7 (1 test passed).
 - The package test starts `python -m pycalc` outside the repository without a display.
 
 # Report
 - Item 001 delivered: src-layout package, placeholder module/console entry point, locked CustomTkinter dependency, pytest and Ruff tooling.
-- One-scope run budget: stop after item 001; continue with item 002 in the next run.
+- Owner override 2026-11-30: deliver remaining slices consecutively, committing each.
 - Windows copy: `C:\Users\Paul\dev\pycalc-build`. No executable built yet (item 005).
 - Manual checks for Paul after items 003–005: window layout at 420x560, colours and readability, keyboard shortcuts, clipboard, always-on-top, history/settings across restarts, and double-click launch on Windows without Python.
 

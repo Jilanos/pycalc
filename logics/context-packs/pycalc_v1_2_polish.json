@@ -1,0 +1,382 @@
+{
+  "budgets": {
+    "max_docs": 24,
+    "max_docs_per_ref": 4
+  },
+  "changed_paths": [],
+  "command": "logics-manager sync context-pack req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons item_011_crisp_large_sun_and_moon_theme_slider item_012_fast_compact_usual_commands_panel_with_collapsible_sections item_013_modern_tonal_action_buttons_and_single_bottom_bar item_014_rebuild_exe_screenshots_and_docs_for_v1_2 task_003_deliver_pycalc_v1_2 --mode summary-only --profile normal --handoff",
+  "companion_docs": [
+    {
+      "kind": "product",
+      "linked_refs": {
+        "item": [
+          "item_011_crisp_large_sun_and_moon_theme_slider",
+          "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+          "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+          "item_014_rebuild_exe_screenshots_and_docs_for_v1_2"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/product/prod_003_pycalc_product_brief.md",
+      "ref": "prod_003_pycalc_product_brief",
+      "status": "Proposed",
+      "title": "PyCalc product brief"
+    }
+  ],
+  "docs": [
+    {
+      "ai_context": {
+        "keywords": "pycalc, crisp, theme, slider, fast, compact, usual, commands, panel, modern, buttons",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "request",
+      "linked_refs": {
+        "item": [
+          "item_011_crisp_large_sun_and_moon_theme_slider",
+          "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+          "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+          "item_014_rebuild_exe_screenshots_and_docs_for_v1_2"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ]
+      },
+      "path": "logics/request/req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons.md",
+      "ref": "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons",
+      "schema_version": "1.0",
+      "status": "Draft",
+      "title": "PyCalc v1.2: crisp theme slider, fast compact usual commands panel, modern buttons"
+    },
+    {
+      "ai_context": {
+        "keywords": "crisp, large, sun, moon, theme, slider",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_011_crisp_large_sun_and_moon_theme_slider"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/backlog/item_011_crisp_large_sun_and_moon_theme_slider.md",
+      "ref": "item_011_crisp_large_sun_and_moon_theme_slider",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Crisp large sun and moon theme slider"
+    },
+    {
+      "ai_context": {
+        "keywords": "fast, compact, usual, commands, panel, collapsible, sections",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_012_fast_compact_usual_commands_panel_with_collapsible_sections"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/backlog/item_012_fast_compact_usual_commands_panel_with_collapsible_sections.md",
+      "ref": "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Fast compact Usual commands panel with collapsible sections"
+    },
+    {
+      "ai_context": {
+        "keywords": "modern, tonal, action, buttons, single, bottom, bar",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_013_modern_tonal_action_buttons_and_single_bottom_bar"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/backlog/item_013_modern_tonal_action_buttons_and_single_bottom_bar.md",
+      "ref": "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Modern tonal action buttons and single bottom bar"
+    },
+    {
+      "ai_context": {
+        "keywords": "deliver, pycalc",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "task",
+      "linked_refs": {
+        "item": [
+          "item_011_crisp_large_sun_and_moon_theme_slider",
+          "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+          "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+          "item_014_rebuild_exe_screenshots_and_docs_for_v1_2"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/tasks/task_003_deliver_pycalc_v1_2.md",
+      "ref": "task_003_deliver_pycalc_v1_2",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Deliver PyCalc v1.2"
+    },
+    {
+      "ai_context": {},
+      "execution_table": "",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "product",
+      "linked_refs": {
+        "item": [
+          "item_011_crisp_large_sun_and_moon_theme_slider",
+          "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+          "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+          "item_014_rebuild_exe_screenshots_and_docs_for_v1_2"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/product/prod_003_pycalc_product_brief.md",
+      "ref": "prod_003_pycalc_product_brief",
+      "schema_version": "1.0",
+      "status": "Proposed",
+      "title": "PyCalc product brief"
+    },
+    {
+      "ai_context": {
+        "keywords": "rebuild, exe, screenshots, docs",
+        "skip when": "(unfilled: replace before this doc is used)",
+        "summary": "(unfilled: replace before this doc is used)",
+        "use when": "(unfilled: replace before this doc is used)"
+      },
+      "execution_table": "# Executions\n| When | Runner | Run id | Title | State | PR | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n\n",
+      "executions": {
+        "older_count": 0,
+        "rows": []
+      },
+      "kind": "backlog",
+      "linked_refs": {
+        "item": [
+          "item_014_rebuild_exe_screenshots_and_docs_for_v1_2"
+        ],
+        "prod": [
+          "prod_003_pycalc_product_brief"
+        ],
+        "req": [
+          "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons"
+        ],
+        "task": [
+          "task_003_deliver_pycalc_v1_2"
+        ]
+      },
+      "path": "logics/backlog/item_014_rebuild_exe_screenshots_and_docs_for_v1_2.md",
+      "ref": "item_014_rebuild_exe_screenshots_and_docs_for_v1_2",
+      "schema_version": "1.0",
+      "status": "Ready",
+      "title": "Rebuild exe, screenshots and docs for v1.2"
+    }
+  ],
+  "estimates": {
+    "char_count": 7616,
+    "companion_doc_count": 1,
+    "doc_count": 7
+  },
+  "generated_at": "2026-11-30T15:47:59Z",
+  "handoff": {
+    "companion_doc_count": 1,
+    "enabled": true,
+    "source_refs": [
+      "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons",
+      "item_011_crisp_large_sun_and_moon_theme_slider",
+      "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+      "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+      "item_014_rebuild_exe_screenshots_and_docs_for_v1_2",
+      "task_003_deliver_pycalc_v1_2"
+    ],
+    "validation_summary_count": 1
+  },
+  "i18n": {
+    "actions": [
+      "Keep catalogs valid with logics-manager i18n validate in the project quality gate."
+    ],
+    "applicable": true,
+    "catalogs": {
+      "en": 22
+    },
+    "configured": true,
+    "contract": {
+      "applicability": "applicable",
+      "catalog": {
+        "path": "src/pycalc/i18n/{locale}.json"
+      },
+      "default_locale": "en",
+      "fallback_locale": "en",
+      "locales": [
+        "en"
+      ],
+      "schema_version": "1.0",
+      "source_locale": "en"
+    },
+    "contract_path": "logics/i18n/contract.json",
+    "findings": [],
+    "next_action": "The i18n contract is valid.",
+    "ok": true,
+    "state": "valid"
+  },
+  "mode": "summary-only",
+  "profile": "normal",
+  "ref": "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons,item_011_crisp_large_sun_and_moon_theme_slider,item_012_fast_compact_usual_commands_panel_with_collapsible_sections,item_013_modern_tonal_action_buttons_and_single_bottom_bar,item_014_rebuild_exe_screenshots_and_docs_for_v1_2,task_003_deliver_pycalc_v1_2",
+  "refs": [
+    "req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons",
+    "item_011_crisp_large_sun_and_moon_theme_slider",
+    "item_012_fast_compact_usual_commands_panel_with_collapsible_sections",
+    "item_013_modern_tonal_action_buttons_and_single_bottom_bar",
+    "item_014_rebuild_exe_screenshots_and_docs_for_v1_2",
+    "task_003_deliver_pycalc_v1_2"
+  ],
+  "release": {
+    "blocking_reasons": [],
+    "configured": true,
+    "contract_path": "logics/release/contract.json",
+    "guidance": [
+      "Release readiness must come from project-owned evidence, not conversational memory.",
+      "Use release status or validate before preparing or claiming release readiness.",
+      "Publication-oriented actions are explicit operator actions and are separate from safe read/validate actions."
+    ],
+    "next_action": "Release evidence is complete.",
+    "publication_actions": [
+      "GitHub release publication",
+      "external publication"
+    ],
+    "required_gates": [
+      {
+        "blocking_reason": null,
+        "id": "version_metadata",
+        "required": true,
+        "state": "preparing",
+        "status": "passed"
+      },
+      {
+        "blocking_reason": null,
+        "id": "local_validation",
+        "required": true,
+        "state": "local_validation",
+        "status": "passed"
+      },
+      {
+        "blocking_reason": null,
+        "id": "windows_executable",
+        "required": true,
+        "state": "local_validation",
+        "status": "passed"
+      }
+    ],
+    "safe_actions": [
+      "logics-manager release status",
+      "logics-manager release plan <version>",
+      "logics-manager release validate <version>"
+    ],
+    "state": "ready",
+    "target_id": null,
+    "target_version": "1.1.0",
+    "targets": []
+  },
+  "validation_summary": [
+    {
+      "items": [
+        "- (no validation recorded yet)"
+      ],
+      "path": "logics/tasks/task_003_deliver_pycalc_v1_2.md",
+      "ref": "task_003_deliver_pycalc_v1_2"
+    }
+  ]
+}

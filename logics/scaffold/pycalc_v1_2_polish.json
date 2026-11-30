@@ -1,0 +1,55 @@
+{
+ "title": "PyCalc v1.2: crisp theme slider, fast compact usual commands panel, modern buttons",
+ "references": ["src/pycalc", "docs/pycalc-v1.1-dark.png", "docs/pycalc-v1.1-light.png"],
+ "request": {
+  "complexity": "Medium",
+  "theme": "Desktop calculator",
+  "needs": [
+   "Owner review of v1.1 (30/11/2026): sun and moon look pixelated and sit beside the switch; the help panel lags when it opens; the name Help, the search bar and the large entries do not suit; pill buttons look dated; light theme buttons and input lines lack contrast."
+  ],
+  "context": [
+   "Theme slider: bigger (about 64x30 px at 100 % scaling), the sun and the moon drawn inside the track/knob, rendered from vector or high-resolution images scaled with the Windows DPI (CTkImage with light/dark variants), never from font glyphs; click and Space toggle kept.",
+   "Panel renamed Usual commands (header button 'Usual commands', F1 kept). No search bar. Sections (Arithmetic, Roots and powers, ...) are collapsible headers, all collapsed by default except the first; entries are compact rows or cards (syntax in monospace, one-line explanation, example) that reflow into more columns as the window widens to the right; clicking an entry still inserts its example.",
+   "Opening must feel instant: build the panel content once (lazy on first open, or at startup in the background), then show/hide it; no per-open widget rebuild, no layout thrash; target under 100 ms to visible on the owner's machine, measured.",
+   "Buttons: replace the ghost pills with a modern look chosen by the builder within these lines: soft tonal filled buttons (no outline, 8 px radius, subtle fill, stronger on hover, crisp vector icons plus word), Copy as the accented primary action, Stop in red tone and only active while running; equal widths on one row when the window allows, two rows at 420 px; good contrast in both themes.",
+   "Bottom bar: the status text (Ready · Enter: run · Shift+Enter: newline) on the same line as the Always on top switch.",
+   "Light theme: input lines and button text with clear contrast (WCAG AA for text)."
+  ],
+  "acceptance_criteria": [
+   "AC1: A larger slider shows a crisp sun and moon inside it in both themes at 100 % and 150 % scaling; toggle by click and Space; setting persists.",
+   "AC2: The side panel is called Usual commands, has no search bar, uses collapsible sections, compact entries that use more columns when widened, inserts examples on click, and opens in under 100 ms after the first open (measured and logged); all 39 examples still evaluate.",
+   "AC3: Action buttons follow the tonal modern style with vector icons, Copy accented, Stop red only while running; contrast passes in both themes; status text shares the Always on top line.",
+   "AC4: Exe rebuilt and smoke-tested; new screenshots (light and dark, panel open, narrow and wide) in docs/; README and report updated."
+  ]
+ },
+ "product": {
+  "title": "PyCalc product brief",
+  "overview": "Pocket Python console for quick calculations as a Windows exe.",
+  "goals": ["Polished, fast and readable UI in both themes."],
+  "non_goals": ["New calculation features."]
+ },
+ "backlog_items": [
+  {"title": "Crisp large sun and moon theme slider", "complexity": "Low", "theme": "Desktop calculator", "request_acs": ["AC1"],
+   "problem": ["Icons are font glyphs beside a small switch and look pixelated."],
+   "scope_in": ["Custom slider widget with vector or high-resolution icons inside, DPI aware, both themes, tests."],
+   "scope_out": ["System theme following."],
+   "acceptance_criteria": ["AC1 met with screenshots at two scalings."]},
+  {"title": "Fast compact Usual commands panel with collapsible sections", "complexity": "Medium", "theme": "Desktop calculator", "request_acs": ["AC2"],
+   "problem": ["The panel lags on open, has a search bar the owner does not want and takes too much room."],
+   "scope_in": ["Rename, remove search, collapsible sections, compact responsive multi-column entries, build once then show/hide, open-time measurement, tests."],
+   "scope_out": ["New help content beyond the 39 examples."],
+   "acceptance_criteria": ["AC2 met, open time logged under 100 ms after first open."]},
+  {"title": "Modern tonal action buttons and single bottom bar", "complexity": "Low", "theme": "Desktop calculator", "request_acs": ["AC3"],
+   "problem": ["Ghost pills look dated; light theme contrast is weak; status line uses its own row."],
+   "scope_in": ["Tonal buttons with vector icons, Copy accented, Stop red when running, responsive rows, light theme contrast fixes for buttons and input lines, status text beside Always on top."],
+   "scope_out": ["Other layout changes."],
+   "acceptance_criteria": ["AC3 met in both themes at 420x560 and wide."]},
+  {"title": "Rebuild exe, screenshots and docs for v1.2", "complexity": "Low", "theme": "Desktop calculator", "request_acs": ["AC4"],
+   "problem": ["Shipped exe and docs must match v1.2."],
+   "scope_in": ["Windows rebuild, smoke test, screenshots, README, report."],
+   "scope_out": ["Installer."],
+   "acceptance_criteria": ["AC4 met."]}
+ ],
+ "orchestration_task": {"title": "Deliver PyCalc v1.2", "plan": ["Theme slider.", "Usual commands panel.", "Buttons and bottom bar.", "Rebuild and docs."]},
+ "context_pack": {"out": "logics/context-packs/pycalc_v1_2_polish.json", "mode": "summary-only", "profile": "normal"}
+}

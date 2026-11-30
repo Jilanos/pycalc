@@ -1,18 +1,19 @@
 ## req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons - PyCalc v1.2: crisp theme slider, fast compact usual commands panel, modern buttons
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Draft
-> Understanding: 90%
-> Confidence: 85%
+> Status: Done
+> Understanding: 100%
+> Confidence: 95%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence and linked backlog/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 17:21:01
 
 # AI Context
-- Summary: (unfilled: replace before this doc is used)
+- Summary: Address the owner review of v1.1 with crisp controls, cached compact commands and a rebuilt exe.
 - Keywords: pycalc, crisp, theme, slider, fast, compact, usual, commands, panel, modern, buttons
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: checking v1.2 behavior against the owner acceptance criteria.
+- Skip when: changing engine semantics or adding calculation examples.
 
 # Needs
 - Owner review of v1.1 (30/11/2026): sun and moon look pixelated and sit beside the switch; the help panel lags when it opens; the name Help, the search bar and the large entries do not suit; pill buttons look dated; light theme buttons and input lines lack contrast.
@@ -55,4 +56,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

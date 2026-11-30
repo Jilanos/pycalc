@@ -155,17 +155,26 @@ def test_commands_cached_sections_insert_and_toggle(app):
     assert len(panel.cards) == 39
     assert [s["open"] for s in panel.sections] == [True] + [False] * 10
     section = panel.sections[1]
-    section["header"].invoke()
+    panel.toggle_section(section)
     app.update()
-    assert section["body"].winfo_ismapped()
+    assert panel.canvas.itemcget(section["cards"][0]["background"], "state") == "normal"
     card = section["cards"][0]
-    card.labels[0].event_generate("<Button-1>")
+    x, y, _, _ = card["bounds"]
+    scale = panel._get_widget_scaling()
+    total = float(panel.canvas.cget("scrollregion").split()[3])
+    panel.canvas.yview_moveto((y - 20) * scale / total)
+    app.update()
+    panel.canvas.event_generate(
+        "<Button-1>",
+        x=round((x + 12) * scale),
+        y=round((y + 12) * scale - panel.canvas.canvasy(0)),
+    )
     assert app.input.get("1.0", "end-1c") == "sqrt(81)"
     app.busy = True
     app.insert_help({"example": "ignored"})
     assert app.input.get("1.0", "end-1c") == "sqrt(81)"
     app.busy = False
-    identities = [str(card) for card in panel.cards]
+    identities = [tuple(card["texts"]) for card in panel.cards]
     app.event_generate("<F1>")
     app.update()
     assert not app.help_visible
@@ -173,16 +182,19 @@ def test_commands_cached_sections_insert_and_toggle(app):
     app.help_button.invoke()
     app.update()
     assert app.help_panel is panel
-    assert [str(card) for card in panel.cards] == identities
+    assert [tuple(card["texts"]) for card in panel.cards] == identities
     assert section["open"]
     app.geometry("1120x560")
     app.update()
     assert panel.columns == 2
     for card in panel.sections[0]["cards"]:
-        assert card.winfo_x() + card.winfo_width() <= card.master.winfo_width()
+        assert (
+            card["bounds"][2]
+            <= panel.canvas.winfo_width() / panel._get_widget_scaling()
+        )
     app.theme.set("light")
     app.apply_theme()
-    assert panel.cards[0].labels[0].cget("fg") == "#243247"
+    assert panel.canvas.itemcget(panel.cards[0]["texts"][0], "fill") == "#243247"
 
 
 def test_tonal_actions_layout_focus_tooltip_and_stop(app):
@@ -222,6 +234,26 @@ def test_tonal_actions_layout_focus_tooltip_and_stop(app):
         - min(b.winfo_width() for b in app.action_buttons)
         <= 1
     )
+
+
+def test_commands_keyboard_and_cached_drawing(app):
+    app.deiconify()
+    app.update()
+    app.toggle_help()
+    app.update()
+    panel = app.help_panel
+    items = panel.canvas.find_all()
+    panel.canvas.focus_force()
+    app.update()
+    panel.canvas.event_generate("<space>")
+    assert not panel.sections[0]["open"]
+    panel.canvas.event_generate("<Down>")
+    panel.canvas.event_generate("<Return>")
+    assert panel.sections[1]["open"]
+    panel.canvas.event_generate("<Down>")
+    panel.canvas.event_generate("<Return>")
+    assert app.input.get("1.0", "end-1c") == "sqrt(81)"
+    assert panel.canvas.find_all() == items
 
 
 def test_bottom_bar_fits_and_closed_panel_settings(app):

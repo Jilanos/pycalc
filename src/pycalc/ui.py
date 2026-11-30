@@ -61,6 +61,7 @@ class Calculator(ctk.CTk):
         self.help_button.pack(side="right")
         self.help_panel = None
         self.help_visible = False
+        self.panel_x = None
         self.bind("<Configure>", self.position_panel, add="+")
         self.bind("<F1>", self.toggle_help)
         font = ("Consolas", 14)
@@ -197,10 +198,8 @@ class Calculator(ctk.CTk):
     def toggle_help(self, event=None):
         if self.help_visible:
             self.help_visible = False
-            self.grid_columnconfigure(0, weight=1, minsize=0)
             self.minsize(420, 400)
             self.geometry(self.resized_geometry(-350))
-            self.position_panel()
             self.input.focus_set()
         else:
             if self.help_panel is None:
@@ -215,12 +214,14 @@ class Calculator(ctk.CTk):
             self.geometry(self.resized_geometry(350))
             # Keep card windows mapped outside the parent when closed. Remapping
             # the whole native child tree costs another Windows paint cycle.
-            self.help_panel.configure(
-                height=self._reverse_window_scaling(self.winfo_height()) - 20
-            )
-            self.help_panel.place(x=console_width, y=10)
+            height = self._reverse_window_scaling(self.winfo_height()) - 20
+            if self.help_panel.cget("height") != height:
+                self.help_panel.configure(height=height)
+            if self.panel_x != console_width:
+                self.help_panel.place(x=console_width, y=10)
+                self.panel_x = console_width
             self.help_visible = True
-            self.help_panel.sections[0]["header"]._canvas.focus_set()
+            self.help_panel.focus_first()
             self.minsize(770, 400)
         return "break"
 
@@ -231,6 +232,12 @@ class Calculator(ctk.CTk):
             return
         width = self._reverse_window_scaling(self.winfo_width())
         height = self._reverse_window_scaling(self.winfo_height()) - 20
+        if not self.help_visible:
+            # Resize the console only after the native window has resized. This
+            # avoids briefly expanding it into the departing panel's old space.
+            self.grid_columnconfigure(
+                0, weight=0, minsize=self._apply_window_scaling(width)
+            )
         panel_width = (
             max(338, width - self.console_width - 12) if self.help_visible else 338
         )
@@ -239,9 +246,10 @@ class Calculator(ctk.CTk):
             height,
         ):
             self.help_panel.configure(width=panel_width, height=height)
-        self.help_panel.place(
-            x=self.console_width if self.help_visible else width + 12, y=10
-        )
+        x = self.console_width if self.help_visible else width
+        if self.panel_x != x:
+            self.help_panel.place(x=x, y=10)
+            self.panel_x = x
 
     def insert_help(self, entry):
         if not self.busy:

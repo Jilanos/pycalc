@@ -1,6 +1,8 @@
-"""Cached, compact command cards and responsive collapsible sections."""
+"""Cached command cards on one drawing surface, with no native child per row."""
 
+import math
 import tkinter as tk
+import tkinter.font as tkfont
 from collections import defaultdict
 
 import customtkinter as ctk
@@ -14,21 +16,27 @@ class CommandsPanel(ctk.CTkFrame):
         super().__init__(
             master, width=338, corner_radius=12, fg_color=("#eef2f8", "#232b38")
         )
+        self.insert_example = insert
         self.grid_propagate(False)
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(2, weight=1)
         ctk.CTkLabel(
             self, text=copy["help_title"], font=("Segoe UI", 18, "bold"), anchor="w"
-        ).grid(row=0, column=0, sticky="ew", padx=16, pady=(12, 0))
+        ).grid(row=0, column=0, columnspan=2, sticky="ew", padx=16, pady=(12, 0))
         ctk.CTkLabel(
             self, text=copy["help_hint"], font=("Segoe UI", 12), anchor="w"
-        ).grid(row=1, column=0, sticky="ew", padx=16, pady=(0, 8))
-        self.list = ctk.CTkScrollableFrame(self, fg_color="transparent")
-        self.list.grid(row=2, column=0, sticky="nsew", padx=8, pady=(0, 8))
-        self.list.grid_columnconfigure(0, weight=1)
+        ).grid(row=1, column=0, columnspan=2, sticky="ew", padx=16, pady=(0, 8))
+        self.canvas = tk.Canvas(self, bd=0, highlightthickness=0, takefocus=1)
+        self.canvas.grid(row=2, column=0, sticky="nsew", padx=(14, 0), pady=(0, 12))
+        self.scrollbar = ctk.CTkScrollbar(self, command=self.canvas.yview, width=12)
+        self.scrollbar.grid(row=2, column=1, sticky="ns", padx=(2, 8), pady=(0, 12))
+        self.canvas.configure(yscrollcommand=self.scrollbar.set)
         self.columns = 1
         self.sections = []
         self.cards = []
+        self.focus_items = []
+        self.focused = None
+        self.layout_width = None
         self.arrows = {
             expanded: WindowImage(
                 self,
@@ -41,145 +49,240 @@ class CommandsPanel(ctk.CTkFrame):
         grouped = defaultdict(list)
         for entry in entries:
             grouped[entry["section"]].append(entry)
-        for row, (name, examples) in enumerate(grouped.items()):
-            section = {"open": row == 0, "cards": []}
-            header = ctk.CTkButton(
-                self.list,
-                text=name,
-                anchor="w",
-                height=32,
-                corner_radius=6,
-                image=self.arrows[section["open"]],
-                fg_color=("#e2e8f0", "#303744"),
-                hover_color=("#d4deeb", "#3c4c63"),
-                text_color=("#243247", "#edf2fa"),
-                font=("Segoe UI", 13, "bold"),
-                command=lambda s=section: self.toggle_section(s),
+        for index, (name, examples) in enumerate(grouped.items()):
+            section = self.new_item(f"section-{index}", "section")
+            section.update(name=name, open=index == 0, cards=[])
+            section["arrow"] = self.canvas.create_image(
+                0, 0, anchor="nw", tags=section["tag"]
             )
-            header.grid(row=row * 2, column=0, sticky="ew", pady=(0, 4))
-            header._canvas.configure(takefocus=1)
-            header._canvas.bind("<space>", lambda e, s=section: self.toggle_section(s))
-            header._canvas.bind("<Return>", lambda e, s=section: self.toggle_section(s))
-            body = tk.Frame(self.list, borderwidth=0)
-            body.grid(row=row * 2 + 1, column=0, sticky="ew", pady=(0, 6))
-            section.update(header=header, body=body)
+            section["title"] = self.canvas.create_text(
+                0, 0, anchor="w", tags=section["tag"]
+            )
             for entry in examples:
-                card = tk.Frame(body, takefocus=1, highlightthickness=1, cursor="hand2")
-                labels = []
-                for text, font in (
-                    (entry["syntax"], ("Consolas", 13, "bold")),
-                    (entry["explanation"], ("Segoe UI", 12)),
-                    (
-                        entry["example"].rstrip().replace("\n", " ; "),
-                        ("Consolas", 12),
-                    ),
-                ):
-                    label = tk.Label(
-                        card, text=text, font=font, anchor="w", padx=8, pady=1
-                    )
-                    label.logical_font = font
-                    label.pack(fill="x")
-                    labels.append(label)
-
-                def activate(event=None, entry=entry):
-                    insert(entry)
-                    return "break"
-
-                for widget in (card, *labels):
-                    widget.bind("<Button-1>", activate)
-                    widget.bind("<Enter>", lambda e, c=card: self.paint_card(c, True))
-                    widget.bind("<Leave>", lambda e, c=card: self.paint_card(c))
-                card.bind("<space>", activate)
-                card.bind("<Return>", activate)
-                card.bind("<FocusIn>", lambda e, c=card: self.paint_card(c, True))
-                card.bind("<FocusOut>", lambda e, c=card: self.paint_card(c))
-                card.labels = labels
+                card = self.new_item(f"card-{len(self.cards)}", "card")
+                card["entry"] = entry
+                card["texts"] = [
+                    self.canvas.create_text(0, 0, anchor="nw", tags=card["tag"])
+                    for _ in range(3)
+                ]
                 section["cards"].append(card)
                 self.cards.append(card)
             self.sections.append(section)
-            if not section["open"]:
-                body.grid_remove()
-        self.layout_cards()
-        self.list.bind("<Configure>", self.resize_cards, add="+")
+        self.canvas.bind("<Configure>", lambda e: self.layout())
+        self.canvas.bind("<Down>", lambda e: self.move_focus(1))
+        self.canvas.bind("<Up>", lambda e: self.move_focus(-1))
+        self.canvas.bind("<Home>", lambda e: self.focus_first())
+        self.canvas.bind("<Return>", self.activate_focused)
+        self.canvas.bind("<space>", self.activate_focused)
+        self.canvas.bind("<FocusIn>", lambda e: self.paint_focus())
+        self.canvas.bind("<FocusOut>", lambda e: self.paint_focus())
+        self.canvas.bind("<MouseWheel>", self.scroll)
+        self.canvas.bind("<Button-4>", lambda e: self.canvas.yview_scroll(-3, "units"))
+        self.canvas.bind("<Button-5>", lambda e: self.canvas.yview_scroll(3, "units"))
+        self.scale_fonts()
         self.update_colors()
-        self.scale_cards()
+
+    def new_item(self, tag, kind):
+        item = {"tag": tag, "kind": kind}
+        item["background"] = self.canvas.create_rectangle(0, 0, 1, 1, width=1, tags=tag)
+        self.canvas.tag_bind(tag, "<Button-1>", lambda e: self.activate(item))
+        self.canvas.tag_bind(tag, "<Enter>", lambda e: self.paint(item, True))
+        self.canvas.tag_bind(tag, "<Leave>", lambda e: self.paint(item))
+        return item
 
     def _set_scaling(self, *args, **kwargs):
         super()._set_scaling(*args, **kwargs)
         if hasattr(self, "cards"):
-            self.scale_cards()
+            self.scale_fonts()
+            self.update_colors()
 
-    def scale_cards(self):
-        for card in self.cards:
-            card.configure(height=round(self._apply_widget_scaling(68)))
-            for label in card.labels:
-                family, size, *style = label.logical_font
-                label.configure(
-                    font=(family, -round(self._apply_widget_scaling(size)), *style),
-                    padx=round(self._apply_widget_scaling(8)),
-                    pady=round(self._apply_widget_scaling(2)),
+    def scale_fonts(self):
+        self.fonts = [
+            tkfont.Font(
+                root=self,
+                family=family,
+                size=-round(self._apply_widget_scaling(size)),
+                weight=weight,
+            )
+            for family, size, weight in (
+                ("Segoe UI", 13, "bold"),
+                ("Consolas", 13, "bold"),
+                ("Segoe UI", 12, "normal"),
+                ("Consolas", 12, "normal"),
+            )
+        ]
+        self.layout_width = None
+
+    def shortened(self, text, font, width):
+        if font.measure(text) <= width:
+            return text
+        low, high = 0, len(text)
+        while low < high:
+            middle = (low + high + 1) // 2
+            if font.measure(text[:middle] + "…") <= width:
+                low = middle
+            else:
+                high = middle - 1
+        return text[:low] + "…"
+
+    def layout(self):
+        physical_width = self.canvas.winfo_width()
+        if physical_width <= 1 or self.layout_width == physical_width:
+            return
+        self.layout_width = physical_width
+        scale = self._get_widget_scaling()
+        width = physical_width / scale
+        self.columns = max(1, int(width // 300))
+        self.focus_items = []
+        y = 0
+        for section in self.sections:
+            self.focus_items.append(section)
+            section["bounds"] = (0, y, width - 2, y + 32)
+            self.canvas.coords(
+                section["background"], *[v * scale for v in section["bounds"]]
+            )
+            self.canvas.coords(section["arrow"], 8 * scale, (y + 8) * scale)
+            self.canvas.coords(section["title"], 32 * scale, (y + 16) * scale)
+            self.canvas.itemconfigure(
+                section["title"], text=section["name"], font=self.fonts[0]
+            )
+            y += 38
+            cell_width = width / self.columns
+            for index, card in enumerate(section["cards"]):
+                self.canvas.itemconfigure(
+                    card["tag"], state="normal" if section["open"] else "hidden"
                 )
+                if not section["open"]:
+                    continue
+                self.focus_items.append(card)
+                x = (index % self.columns) * cell_width
+                top = y + (index // self.columns) * 74
+                card["bounds"] = (x, top, x + cell_width - 6, top + 68)
+                self.canvas.coords(
+                    card["background"], *[v * scale for v in card["bounds"]]
+                )
+                entry = card["entry"]
+                texts = [
+                    entry["syntax"],
+                    entry["explanation"],
+                    entry["example"].rstrip().replace("\n", " ; "),
+                ]
+                for row, (item_id, text, font) in enumerate(
+                    zip(card["texts"], texts, self.fonts[1:], strict=True)
+                ):
+                    self.canvas.coords(
+                        item_id, (x + 9) * scale, (top + 6 + row * 20) * scale
+                    )
+                    self.canvas.itemconfigure(
+                        item_id,
+                        text=self.shortened(text, font, (cell_width - 24) * scale),
+                        font=font,
+                    )
+            if section["open"]:
+                y += math.ceil(len(section["cards"]) / self.columns) * 74
+            y += 2
+        self.canvas.configure(scrollregion=(0, 0, physical_width, y * scale))
+
+    def paint(self, item, active=False):
+        focused = self.focused is item and self.canvas.focus_get() is self.canvas
+        active = active or focused
+        dark = ctk.get_appearance_mode() == "Dark"
+        if item["kind"] == "section":
+            fill = (
+                ("#3c4c63" if active else "#303744")
+                if dark
+                else ("#d4deeb" if active else "#e2e8f0")
+            )
+        else:
+            fill = (
+                ("#354761" if active else "#252b35")
+                if dark
+                else ("#dce8f8" if active else "#ffffff")
+            )
+        self.canvas.itemconfigure(
+            item["background"],
+            fill=fill,
+            outline=("#8db9f4" if dark else "#145bb4") if focused else fill,
+        )
+        self.canvas.configure(cursor="hand2" if active else "")
+
+    def update_colors(self):
+        dark = ctk.get_appearance_mode() == "Dark"
+        self.canvas.configure(bg="#232b38" if dark else "#eef2f8")
+        for section in self.sections:
+            self.paint(section)
+            self.canvas.itemconfigure(
+                section["title"], fill="#edf2fa" if dark else "#243247"
+            )
+            self.canvas.itemconfigure(
+                section["arrow"],
+                image=self.arrows[section["open"]].create_scaled_photo_image(
+                    self._get_widget_scaling(), "dark" if dark else "light"
+                ),
+            )
+        for card in self.cards:
+            self.paint(card)
+            for row, item_id in enumerate(card["texts"]):
+                self.canvas.itemconfigure(
+                    item_id,
+                    fill=("#a9caff" if dark else "#14539c")
+                    if row == 2
+                    else ("#e5edf9" if dark else "#243247"),
+                )
+        self.layout_width = None
+        self.layout()
 
     def toggle_section(self, section):
         section["open"] = not section["open"]
-        section["header"].configure(image=self.arrows[section["open"]])
-        if section["open"]:
-            section["body"].grid()
-        else:
-            section["body"].grid_remove()
+        self.update_colors()
         return "break"
 
-    def resize_cards(self, event):
-        width = self._reverse_widget_scaling(event.width)
-        columns = max(1, int(width // 300))
-        if columns != self.columns:
-            self.columns = columns
-            self.layout_cards()
+    def activate(self, item):
+        previous = self.focused
+        self.focused = item
+        if previous is not None:
+            self.paint(previous)
+        if item["kind"] == "section":
+            self.canvas.focus_set()
+            self.toggle_section(item)
+        else:
+            self.insert_example(item["entry"])
+        return "break"
 
-    def layout_cards(self):
-        for section in self.sections:
-            body = section["body"]
-            for col in range(len(section["cards"])):
-                body.grid_columnconfigure(
-                    col,
-                    weight=int(col < self.columns),
-                    uniform="cards" if col < self.columns else "",
-                )
-            for index, card in enumerate(section["cards"]):
-                card.grid(
-                    row=index // self.columns,
-                    column=index % self.columns,
-                    sticky="ew",
-                    padx=3,
-                    pady=3,
-                )
-                # Ignore long text's requested width; keep cards inside the viewport.
-                card.pack_propagate(False)
-                card.configure(width=1, height=round(self._apply_widget_scaling(68)))
+    def paint_focus(self):
+        if self.focused is not None:
+            self.paint(self.focused)
 
-    def paint_card(self, card, active=False):
-        dark = ctk.get_appearance_mode() == "Dark"
-        bg = (
-            ("#354761" if active else "#252b35")
-            if dark
-            else ("#dce8f8" if active else "#ffffff")
+    def focus_first(self):
+        self.canvas.focus_set()
+        if self.focused is None:
+            self.focused = self.sections[0]
+        self.paint_focus()
+        return "break"
+
+    def move_focus(self, delta):
+        index = next(
+            (i for i, item in enumerate(self.focus_items) if item is self.focused), 0
         )
-        card.configure(
-            bg=bg,
-            highlightbackground=("#8db9f4" if dark else "#145bb4") if active else bg,
-        )
-        for index, label in enumerate(card.labels):
-            label.configure(
-                bg=bg,
-                fg=("#e5edf9" if dark else "#243247")
-                if index != 2
-                else ("#a9caff" if dark else "#14539c"),
-            )
+        previous = self.focused
+        self.focused = self.focus_items[
+            max(0, min(len(self.focus_items) - 1, index + delta))
+        ]
+        if previous is not None:
+            self.paint(previous)
+        self.paint_focus()
+        _, top, _, bottom = self.focused["bounds"]
+        scale = self._get_widget_scaling()
+        visible_top = self.canvas.canvasy(0)
+        visible_bottom = visible_top + self.canvas.winfo_height()
+        if top * scale < visible_top or bottom * scale > visible_bottom:
+            total_height = float(self.canvas.cget("scrollregion").split()[3])
+            self.canvas.yview_moveto(top * scale / total_height)
+        return "break"
 
-    def update_colors(self):
-        for section in self.sections:
-            section["body"].configure(
-                bg="#232b38" if ctk.get_appearance_mode() == "Dark" else "#eef2f8"
-            )
-        for card in self.cards:
-            self.paint_card(card)
+    def activate_focused(self, event=None):
+        return self.activate(self.focused) if self.focused is not None else "break"
+
+    def scroll(self, event):
+        self.canvas.yview_scroll(-int(event.delta / 120) * 3, "units")
+        return "break"

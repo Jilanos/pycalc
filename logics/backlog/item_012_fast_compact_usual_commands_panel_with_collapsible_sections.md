@@ -2,19 +2,19 @@
 > From version: 1.0.0
 > Schema version: 1.0
 > Status: Done
-> Understanding: 90%
+> Understanding: 100%
 > Confidence: 95%
 > Progress: 100%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 16:48:42
+> Indicators reviewed: 2026-11-30 17:21:02
 
 # AI Context
-- Summary: Cache command cards, collapse sections and verify warm Windows latency.
+- Summary: Implement and validate v1.2 slice 012; delivery evidence is recorded below.
 - Keywords: fast, compact, usual, commands, panel, collapsible, sections
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: implementing or verifying slice 012 of task 003.
+- Skip when: changing another slice without its own validation evidence.
 
 # Problem
 - The panel lags on open, has a search bar the owner does not want and takes too much room.
@@ -50,7 +50,15 @@
 | --- | --- | --- | --- | --- | --- | --- |
 
 # Delivery
-- Usual commands replaces Help; no search. Eleven keyboard-accessible collapsible headers, only Arithmetic expanded initially; 39 compact clickable cards, one or more columns according to available width. F1 and insertion retained; section and widget identity survive toggling. Panel width does not accumulate in saved closed geometry.
-- Build once lazily, then keep native cards mapped beyond the clipped parent edge while hidden. A grid unmap/remap prototype peaked at 102.25ms; profiling located the delay inside Tk update. Clipping reduced the 40 warm opens to medians 42.89–46.69ms and maximum 65.07ms. First construction/open 244.76ms. Windows 11, Python 3.14.7, both themes, 420/640 console widths; timing includes layout and paint. Raw evidence: docs/panel-performance.json; reproduction: uv run python scripts/measure_panel.py.
-- Windows: 59 tests passed, including section toggle, real card click, cached identity, F1, responsive columns and all 39 engine examples. Linux: 51 passed, Tk unavailable. Ruff, language contract and review check passed.
-- Visual inspection: docs/v1.2-panel-light.png and docs/v1.2-panel-dark-wide.png. Increased native card font sizes after first review and aligned cards with header edges. Crisp drawn chevrons, readable contrast and regular spacing. Remaining action-button styling belongs to item 013.
+- Usual commands replaces Help; no search. Eleven collapsible headers, only Arithmetic expanded initially; 39 compact cards with syntax, one-line explanation and example. Cards use additional columns when widened. F1, click insertion, scrolling and English content retained. Up/Down and Enter/Space navigate and activate sections/cards.
+- Final validation replaced per-card native widgets with cached canvas items on one drawing surface. A visible card click, keyboard navigation, section toggles and stable item IDs are tested. The root keeps the console width stable while clipping the hidden panel, avoiding intermediate moves/resizes. No content is rebuilt on show/hide.
+- Final reference run: 40 consecutive warm opens across both themes and 420/640 console widths; medians 28.54–34.29ms, maximum 43.49ms; lazy first open 74.35ms. perf_counter includes toggle and Tk.update/layout/paint. docs/panel-performance.json; command: uv run python scripts/measure_panel.py --settle-ms 0 --output docs/panel-performance-stress.json (copied to the reference evidence path).
+- Limits: a separate cadence test with 200ms idle processing between toggles recorded up to 169.30ms. Raw samples remain in docs/panel-performance-cadence.json. Earlier rejected diagnostics, including an unhelpful native-transition experiment, remain in docs/panel-performance-diagnostic.json. The final code uses no native-transition override. Measurements are local observations, not a bound under every Windows load.
+- Final Windows build: 63 tests passed, including all 39 fresh-session engine examples and real card/keyboard activation. Linux: 51 passed, Tk unavailable. Ruff, language contract and review check passed.
+- Final visual proof: docs/pycalc-v1.2-{light,dark}.png and docs/pycalc-v1.2-{light,dark}-wide.png, plus both 150% captures. Crisp drawn arrows, compact aligned text, elision of long lines and consistent light/dark surfaces. Full examples are inserted even when the preview is shortened.
+
+# Tasks
+- `task_003_deliver_pycalc_v1_2`
+
+# Notes
+- Task `task_003_deliver_pycalc_v1_2` was finished via `logics-manager flow finish task` on 2026-11-30.

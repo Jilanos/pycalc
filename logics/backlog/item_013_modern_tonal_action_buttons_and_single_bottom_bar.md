@@ -2,19 +2,19 @@
 > From version: 1.0.0
 > Schema version: 1.0
 > Status: Done
-> Understanding: 90%
+> Understanding: 100%
 > Confidence: 95%
 > Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 16:48:42
+> Indicators reviewed: 2026-11-30 17:21:02
 
 # AI Context
-- Summary: Deliver tonal actions, geometric icons, text contrast and the shared bottom bar.
+- Summary: Implement and validate v1.2 slice 013; delivery evidence is recorded below.
 - Keywords: modern, tonal, action, buttons, single, bottom, bar
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: implementing or verifying slice 013 of task 003.
+- Skip when: changing another slice without its own validation evidence.
 
 # Problem
 - Ghost pills look dated; light theme contrast is weak; status line uses its own row.
@@ -54,3 +54,9 @@
 - Status and Always on top share one bottom frame. Ready instructions fit at 420px, verified using actual rendered font metrics. Light/dark console surfaces, input border and command-panel surfaces now form one consistent palette.
 - Windows: 62 tests passed, including controls, real interruption, responsive widths, bottom-bar geometry, closed-panel settings and WCAG AA contrast >=4.5:1 for enabled action text (normal/hover), editor text, all console tags and status in both themes. Linux: 51 passed, Tk unavailable. Ruff check/format, language and review gates pass.
 - Critical visual review in both themes and at narrow/wide sizes: docs/v1.2-actions-{light,dark}.png and docs/v1.2-actions-{light,dark}-wide.png. Inspected crisp icon strokes, equal widths, aligned gaps, clear Copy emphasis and readable status. docs/v1.2-actions-running.png confirms active red Stop and dimmed Reset. No remaining visual defect found in this slice.
+
+# Tasks
+- `task_003_deliver_pycalc_v1_2`
+
+# Notes
+- Task `task_003_deliver_pycalc_v1_2` was finished via `logics-manager flow finish task` on 2026-11-30.

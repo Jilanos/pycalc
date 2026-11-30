@@ -1,0 +1,84 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "measurement": "perf_counter around toggle + Tk update (layout and paint); 10 warm opens per case",
+  "settle_ms_between_toggles_outside_measurement": 200,
+  "results": [
+    {
+      "theme": "light",
+      "console_width": 420,
+      "first_ms": 70.75,
+      "warm_ms": [
+        32.22,
+        37.41,
+        36.56,
+        37.04,
+        83.62,
+        89.92,
+        61.0,
+        82.42,
+        84.17,
+        107.57
+      ],
+      "warm_median_ms": 71.71,
+      "warm_max_ms": 107.57
+    },
+    {
+      "theme": "light",
+      "console_width": 640,
+      "first_ms": 99.14,
+      "warm_ms": [
+        84.54,
+        63.14,
+        74.16,
+        52.84,
+        128.55,
+        141.68,
+        87.69,
+        76.84,
+        95.37,
+        123.88
+      ],
+      "warm_median_ms": 86.12,
+      "warm_max_ms": 141.68
+    },
+    {
+      "theme": "dark",
+      "console_width": 420,
+      "first_ms": 106.28,
+      "warm_ms": [
+        136.76,
+        79.77,
+        76.03,
+        105.96,
+        111.35,
+        58.76,
+        105.19,
+        129.41,
+        169.3,
+        84.87
+      ],
+      "warm_median_ms": 105.57,
+      "warm_max_ms": 169.3
+    },
+    {
+      "theme": "dark",
+      "console_width": 640,
+      "first_ms": 66.37,
+      "warm_ms": [
+        110.24,
+        68.67,
+        90.14,
+        74.05,
+        108.94,
+        48.8,
+        50.44,
+        121.5,
+        63.89,
+        82.45
+      ],
+      "warm_median_ms": 78.25,
+      "warm_max_ms": 121.5
+    }
+  ]
+}

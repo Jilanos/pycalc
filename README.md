@@ -3,9 +3,12 @@
 A pocket Python console for engineering calculations. Light/dark CustomTkinter window,
 Python console semantics, persistent input history, and a standalone Windows exe.
 
-![PyCalc v1.1 dark with help](docs/pycalc-v1.1-dark.png)
+![PyCalc v1.2 dark with Usual commands](docs/pycalc-v1.2-dark.png)
 
-![PyCalc v1.1 light with help](docs/pycalc-v1.1-light.png)
+![PyCalc v1.2 light with Usual commands](docs/pycalc-v1.2-light.png)
+
+[Wide dark layout](docs/pycalc-v1.2-dark-wide.png) ·
+[Wide light layout](docs/pycalc-v1.2-light-wide.png)
 
 ## Use
 
@@ -32,20 +35,28 @@ immediately. Imports of bundled modules work normally.
 | Copy | Copy the last expression's `repr` |
 | Reset | Clear variables and pending blocks; restore preloaded names |
 | Sun/moon slider (click or Space) | Switch light/dark; remembered after restart |
-| Help / F1 | Open or close searchable calculation help |
+| Usual commands / F1 | Open or close the command reference |
 | Always on top | Keep the window above other applications |
 
-The help panel opens on the right and widens the window by 350 logical pixels.
-Search by topic, syntax or example; click an entry to replace the editor contents
-without running it. All 39 examples are tested in fresh engine sessions. They
+The Usual commands panel opens on the right and widens the window by 350 logical pixels.
+Sections are collapsible; only Arithmetic starts expanded. Click a compact card
+to replace the editor contents without running it. Widen the window to the right
+to fit more card columns. The content is built once, preserving expanded sections
+and scroll position between opens. Within the panel, Up/Down selects a header or
+card, and Enter/Space opens a section or inserts an example. All 39 examples run
+in fresh engine tests. They
 cover arithmetic, roots, rounding, logarithms, trigonometry, constants, integers,
 complex numbers, statistics, reuse, blocks and formatting. Statistics functions
 use the `statistics.` prefix. An unfinished block still needs to be completed or
 Reset before starting an unrelated example.
 
-Action buttons show tooltips on hover or focus; Tab focuses them and Space/Enter
-activates them. Stop is red and enabled during evaluation. At the minimum window
-width they occupy two rows, changing to one row in a wider console.
+The larger sun/moon track and action icons are drawn from geometric shapes at
+6x resolution, then resized for Windows DPI; they do not use symbol-font glyphs.
+Tonal action buttons show tooltips on hover or focus; Tab focuses them and
+Space/Enter activates them. Copy uses the accent color. Stop is neutral while
+disabled, turning red during evaluation. Buttons occupy two rows at the minimum
+console width and one row when widened. Status shares the Always on top bar.
+Enabled button, editor, console and status text meet WCAG AA contrast in both themes.
 
 For a block, submit `def twice(x):`, then `    return x * 2`, then an empty input.
 The prompt changes from `>>>` to `...` until the block is complete. You can also
@@ -102,12 +113,22 @@ and real GUI startup/clean shutdown. Measurements include onefile extraction.
 To refresh the Windows screenshots, run from the Windows build folder:
 
 ```powershell
-uv run python scripts/capture_window.py --theme dark --help-panel --output docs/pycalc-v1.1-dark.png
-uv run python scripts/capture_window.py --theme light --help-panel --output docs/pycalc-v1.1-light.png
+uv run python scripts/capture_window.py --theme dark --help-panel --scale 1.0 --output docs/pycalc-v1.2-dark.png
+uv run python scripts/capture_window.py --theme light --help-panel --scale 1.0 --output docs/pycalc-v1.2-light.png
+uv run python scripts/capture_window.py --theme dark --help-panel --scale 1.0 --width 640 --panel-width 700 --output docs/pycalc-v1.2-dark-wide.png
+uv run python scripts/capture_window.py --theme light --help-panel --scale 1.0 --width 640 --panel-width 700 --output docs/pycalc-v1.2-light-wide.png
+uv run python scripts/measure_panel.py
 ```
 
 Copy the PNG files back to this checkout. Captures use temporary settings and do
-not change your saved theme or window position.
+not change your saved theme or window position. `--scale 1.0` and `--scale 1.5`
+produce physical 100% and 150% captures independently of the monitor's DPI;
+omit the flag to use automatic Windows DPI. The panel measurement includes Tk
+layout and paint events; raw samples are in `docs/panel-performance.json`.
+The first open includes lazy construction; subsequent opens reuse the same canvas
+items. The default benchmark measures consecutive toggles. `--settle-ms 200`
+adds idle processing between toggles; the separate cadence and diagnostic JSON
+files retain slower observations. Timings depend on the Windows session and load.
 
 ## Limits
 

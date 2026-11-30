@@ -2,19 +2,19 @@
 > From version: 1.0.0
 > Schema version: 1.0
 > Status: Done
-> Understanding: 90%
+> Understanding: 100%
 > Confidence: 95%
 > Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 16:48:42
+> Indicators reviewed: 2026-11-30 17:21:02
 
 # AI Context
-- Summary: Deliver and verify the DPI-aware theme slider.
+- Summary: Implement and validate v1.2 slice 011; delivery evidence is recorded below.
 - Keywords: crisp, large, sun, moon, theme, slider
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: implementing or verifying slice 011 of task 003.
+- Skip when: changing another slice without its own validation evidence.
 
 # Problem
 - Icons are font glyphs beside a small switch and look pixelated.
@@ -53,3 +53,9 @@
 - 72x34 track with both sun and moon inside, rendered from geometric shapes at 6x resolution and resized with Lanczos through CTkImage. Explicit Pillow dependency. Click, Space, Return and persisted theme retained.
 - Windows Python 3.14: 59 tests passed; Linux: 51 passed, Tk unavailable. Ruff check/format passed. Restart tests exercise separate Tcl image ownership.
 - Visual review: docs/v1.2-slider-{light,dark}-{100,150}.png. Symbols are smooth, centered inside the thumb/track, with clear contrast and no font glyphs. The old action buttons and separate status row remain for item 013. Capture uses explicit DPI awareness to avoid bitmap virtualization.
+
+# Tasks
+- `task_003_deliver_pycalc_v1_2`
+
+# Notes
+- Task `task_003_deliver_pycalc_v1_2` was finished via `logics-manager flow finish task` on 2026-11-30.

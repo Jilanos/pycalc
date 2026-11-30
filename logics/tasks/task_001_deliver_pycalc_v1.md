@@ -4,12 +4,12 @@
 > Status: In progress
 > Understanding: 100%
 > Confidence: 95%
-> Progress: 67%
+> Progress: 83%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
 > Owner: Paul
-> Indicators reviewed: 2026-11-30 15:35:35
+> Indicators reviewed: 2026-11-30 15:39:57
 
 # AI Context
 - Summary: Deliver six ordered slices, committing each validated item.
@@ -25,7 +25,7 @@
 - [x] 2. Item 2: interpreter core with tests (depends on 1).
 - [x] 3. Item 3: CustomTkinter window (depends on 2).
 - [x] 4. Item 4: history and persistence (depends on 3).
-- [ ] 5. Item 5: Windows exe build and smoke test (depends on 3, best after 4).
+- [x] 5. Item 5: Windows exe build and smoke test (depends on 3, best after 4).
 - [ ] 6. Item 6: README (last).
 - [ ] ADR 009 checkpoint: update affected Logics docs during each meaningful wave and leave the repo commit-ready.
 - [ ] Keep commit creation under operator control; do not force one commit per micro-step.
@@ -54,6 +54,7 @@
 - request-AC6 -> `item_006_readme_and_usage_guide`. Proof deferred to slice closeout.
 
 # Validation
+- Item 005: Windows onefile build and isolated-PATH smoke passed; 13,177,193 bytes, GUI 0.797 s, headless 1.288 s, expected result 4.442882938158366. Evidence in `docs/build-windows.json` and `.log`. Final source suite: Windows 14 passed, Linux 11 passed (Tk skipped).
 - Item 004: persistence and recall delivered; Linux 10 passed, Windows 13 passed; Ruff passed.
 - Item 003: real Windows widgets passed (8 tests total); `docs/pycalc-windows.png` captured. Linux core passed (6); Linux Tk absent.
 - Item 002: interpreter delivered; 6 tests passed on Linux and Windows, including timeout and interruption recovery.
@@ -64,7 +65,7 @@
 # Report
 - Item 001 delivered: src-layout package, placeholder module/console entry point, locked CustomTkinter dependency, pytest and Ruff tooling.
 - Owner override 2026-11-30: deliver remaining slices consecutively, committing each.
-- Windows copy: `C:\Users\Paul\dev\pycalc-build`. No executable built yet (item 005).
+- Windows build copy: `C:\Users\Paul\dev\pycalc-build`; final binary also at `dist/PyCalc.exe`.
 - Manual checks for Paul after items 003–005: window layout at 420x560, colours and readability, keyboard shortcuts, clipboard, always-on-top, history/settings across restarts, and double-click launch on Windows without Python.
 
 # Links

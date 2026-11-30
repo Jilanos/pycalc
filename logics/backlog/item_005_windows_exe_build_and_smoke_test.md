@@ -1,14 +1,15 @@
 ## item_005_windows_exe_build_and_smoke_test - Windows exe build and smoke test
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
-> Understanding: 90%
-> Confidence: 85%
-> Progress: 33%
+> Status: Done
+> Understanding: 100%
+> Confidence: 100%
+> Progress: 100%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:26:45
+> Indicators reviewed: 2026-11-30 15:35:36
+> Owner: Paul
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -48,3 +49,10 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Validation
+- 2026-11-30: `bash scripts/build-windows.sh` passed on Windows Python 3.14.7, using locked PyInstaller 6.22.3, onefile/windowed, project icon, CustomTkinter assets and source-locale catalog.
+- Final exe: `dist/PyCalc.exe`, 13,177,193 bytes (12.57 MiB). GUI visible in 0.797 s; headless start-to-exit 1.288 s. Single local measurements include onefile extraction.
+- Smoke passed with Python removed from PATH: `--eval "sqrt(2)*pi"` returned `4.442882938158366` through inherited stdout and UTF-8 result file; divide-by-zero returned exit 1; real GUI launched, closed cleanly and saved settings.
+- Evidence: `docs/build-windows.json`, `docs/build-windows.log`. Final Windows source suite: 14 passed; Linux: 11 passed (Tk skipped). Ruff and shell syntax passed.
+- Fresh checkout build provisions Windows uv if missing, syncs all locked groups, tests and builds on the Windows filesystem, then copies the binary back to this checkout. No remote or publication is configured.

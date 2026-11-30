@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "pycalc",
+    "display_name": "PyCalc",
+    "release_profile": "local-windows-executable"
+  },
+  "version_sources": [
+    {
+      "path": "pyproject.toml",
+      "format": "toml",
+      "selector": "project.version",
+      "required": true
+    }
+  ],
+  "changelog": {
+    "required": false,
+    "version_heading_required": false,
+    "paths": []
+  },
+  "operator_intents": [
+    {
+      "utterance": "deliver v1",
+      "boundary": "Build and validate locally. Never push or publish.",
+      "publication_action": false
+    }
+  ],
+  "missing_contract_discovery": {
+    "draft_path": {
+      "path": "logics/release/contract.draft.json",
+      "format": "json",
+      "required": false
+    },
+    "local_first": true,
+    "neighbor_projects_allowed": true,
+    "local_sources": [
+      {
+        "path": "LOGICS.md",
+        "required": false
+      },
+      {
+        "path": "README.md",
+        "required": false
+      },
+      {
+        "path": "package.json",
+        "required": false
+      },
+      {
+        "path": "pyproject.toml",
+        "required": false
+      },
+      {
+        "path": ".github/workflows/",
+        "required": false
+      },
+      {
+        "path": "changelogs/",
+        "required": false
+      },
+      {
+        "path": "VERSION",
+        "required": false
+      },
+      {
+        "path": "checksums/",
+        "required": false
+      }
+    ],
+    "assistant_rule": "Infer this draft from local repository signals first. Use neighboring projects only as comparison evidence after local surfaces have been inspected."
+  },
+  "state_machine": [
+    "planning",
+    "preparing",
+    "local_validation",
+    "commit_ready",
+    "pushed",
+    "ci_verification",
+    "github_release",
+    "external_publication",
+    "ready",
+    "blocked"
+  ],
+  "gates": [
+    {
+      "id": "version_metadata",
+      "state": "preparing",
+      "required": true,
+      "evidence_kinds": [
+        "file"
+      ],
+      "comparison": "release"
+    },
+    {
+      "id": "local_validation",
+      "state": "local_validation",
+      "required": true,
+      "evidence_kinds": [
+        "command"
+      ],
+      "comparison": "release"
+    },
+    {
+      "id": "windows_executable",
+      "state": "local_validation",
+      "required": true,
+      "evidence_kinds": [
+        "command"
+      ],
+      "comparison": "release"
+    }
+  ],
+  "evidence": {
+    "store": {
+      "path": "dist/release-evidence.jsonl",
+      "format": "jsonl",
+      "required": true
+    },
+    "freshness": {
+      "match_target_version": true,
+      "match_commit_for_source_gates": true,
+      "match_tag_for_publication_gates": true
+    },
+    "required_fields": [
+      "kind",
+      "status",
+      "observed_at",
+      "target_version",
+      "commit",
+      "summary"
+    ]
+  },
+  "validation_commands": [
+    {
+      "id": "python_tests",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "required": true,
+      "evidence_kind": "command"
+    },
+    {
+      "id": "ruff",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check"
+      ],
+      "required": true,
+      "evidence_kind": "command"
+    }
+  ],
+  "git": {
+    "release_branch_policy": "main_only",
+    "allowed_branches": [
+      "main"
+    ],
+    "tag_policy": {
+      "required": false,
+      "pattern": ""
+    },
+    "require_clean_worktree": true,
+    "require_pushed_commit": false
+  },
+  "github_release": {
+    "required": false,
+    "mode": "manual",
+    "draft_allowed": false,
+    "asset_paths": []
+  },
+  "assistant_readiness": {
+    "must_inspect_status_before_claiming_ready": true,
+    "readiness_source": "project_owned_evidence",
+    "publication_requires_explicit_operator_approval": true
+  },
+  "external_publication": []
+}

@@ -1,0 +1,114 @@
+$ uv sync --locked --all-groups --python C:\Users\Paul\AppData\Local\Programs\Python\Python314\python.exe
+Resolved 17 packages in 1ms
+   Building pycalc @ file:///C:/Users/Paul/dev/pycalc-build
+      Built pycalc @ file:///C:/Users/Paul/dev/pycalc-build
+Prepared 1 package in 1.25s
+Uninstalled 1 package in 2ms
+Installed 1 package in 153ms
+ ~ pycalc==1.0.0 (from file:///C:/Users/Paul/dev/pycalc-build)
+
+$ uv run pytest -q
+.............                                                            [100%]
+13 passed in 4.85s
+
+$ uv run ruff check
+All checks passed!
+
+$ uv run ruff format --check
+13 files already formatted
+
+$ C:\Users\Paul\dev\pycalc-build\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --onefile --windowed --name PyCalc --icon assets/pycalc.ico --collect-all customtkinter --collect-data pycalc --paths src src/pycalc/__main__.py
+253 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+254 INFO: Python: 3.14.7
+293 INFO: Platform: Windows-11-10.0.26300-SP0
+293 INFO: Python environment: C:\Users\Paul\dev\pycalc-build\.venv
+294 INFO: wrote C:\Users\Paul\dev\pycalc-build\PyCalc.spec
+298 INFO: Removing temporary files and cleaning cache in C:\Users\Paul\AppData\Local\pyinstaller
+1025 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Paul\\dev\\pycalc-build',
+ 'C:\\Users\\Paul\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip',
+ 'C:\\Users\\Paul\\AppData\\Local\\Programs\\Python\\Python314\\DLLs',
+ 'C:\\Users\\Paul\\AppData\\Local\\Programs\\Python\\Python314\\Lib',
+ 'C:\\Users\\Paul\\AppData\\Local\\Programs\\Python\\Python314',
+ 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv',
+ 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\Paul\\dev\\pycalc-build\\src',
+ 'C:\\Users\\Paul\\dev\\pycalc-build\\src']
+1514 INFO: Appending 'datas' from .spec
+1516 INFO: checking Analysis
+1517 INFO: Building Analysis because Analysis-00.toc is non existent
+1517 INFO: Looking for Python shared library...
+1517 INFO: Using Python shared library: C:\Users\Paul\AppData\Local\Programs\Python\Python314\python314.dll
+1517 INFO: Running Analysis Analysis-00.toc
+1517 INFO: Target bytecode optimization level: 0
+1517 INFO: Initializing module dependency graph...
+1519 INFO: Initializing module graph hook caches...
+1531 INFO: Analyzing modules for base_library.zip ...
+3703 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+4460 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+4800 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5047 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5063 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7932 INFO: Caching module dependency graph...
+7962 INFO: Analyzing C:\Users\Paul\dev\pycalc-build\src\pycalc\__main__.py
+8030 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8037 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8075 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+8078 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+8509 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8520 INFO: Processing standard module hook 'hook-customtkinter.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+8668 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8671 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+8674 INFO: SetuptoolsInfo: initializing cached setuptools info...
+9510 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10230 INFO: Processing module hooks (post-graph stage)...
+10242 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10247 INFO: Performing binary vs. data reclassification (61 entries)
+10256 INFO: Looking for ctypes DLLs
+10269 WARNING: Ignoring AppKit.framework/AppKit imported from C:\Users\Paul\dev\pycalc-build\.venv\Lib\site-packages\darkdetect\_mac_detect.py - only basenames are supported with ctypes imports!
+10280 INFO: Analyzing run-time hooks ...
+10282 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+10285 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\Paul\\dev\\pycalc-build\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+10292 INFO: Creating base_library.zip...
+10312 INFO: Looking for dynamic libraries
+10708 INFO: Extra DLL search directories (AddDllDirectory): []
+10708 INFO: Extra DLL search directories (PATH): []
+10956 INFO: Warnings written to C:\Users\Paul\dev\pycalc-build\build\PyCalc\warn-PyCalc.txt
+10987 INFO: Graph cross-reference written to C:\Users\Paul\dev\pycalc-build\build\PyCalc\xref-PyCalc.html
+11020 INFO: checking PYZ
+11020 INFO: Building PYZ because PYZ-00.toc is non existent
+11020 INFO: Building PYZ (ZlibArchive) C:\Users\Paul\dev\pycalc-build\build\PyCalc\PYZ-00.pyz
+11181 INFO: Building PYZ (ZlibArchive) C:\Users\Paul\dev\pycalc-build\build\PyCalc\PYZ-00.pyz completed successfully.
+11190 INFO: checking PKG
+11190 INFO: Building PKG because PKG-00.toc is non existent
+11190 INFO: Building PKG (CArchive) PyCalc.pkg
+12564 INFO: Building PKG (CArchive) PyCalc.pkg completed successfully.
+12567 INFO: Bootloader C:\Users\Paul\dev\pycalc-build\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+12567 INFO: checking EXE
+12567 INFO: Building EXE because EXE-00.toc is non existent
+12567 INFO: Building EXE from EXE-00.toc
+12569 INFO: Copying bootloader EXE to C:\Users\Paul\dev\pycalc-build\dist\PyCalc.exe
+12714 INFO: Copying icon to EXE
+12830 INFO: Copying 0 resources to EXE
+12830 INFO: Embedding manifest in EXE
+12942 INFO: Appending PKG archive to EXE
+13085 INFO: Fixing EXE headers
+13711 INFO: Building EXE from EXE-00.toc completed successfully.
+13714 INFO: Build complete! The results are available in: C:\Users\Paul\dev\pycalc-build\dist
+
+$ C:\Users\Paul\dev\pycalc-build\.venv\Scripts\python.exe scripts/smoke_windows.py dist/PyCalc.exe
+{
+  "exe": "dist/PyCalc.exe",
+  "size_bytes": 13177193,
+  "size_mib": 12.57,
+  "sha256": "8a421ce2f4c1ec11a31552591560b4c3d1b5d5eaa748288033a607497bcc9ab9",
+  "eval_start_to_exit_seconds": 1.288,
+  "gui_visible_seconds": 0.797,
+  "smoke_expression": "sqrt(2)*pi",
+  "smoke_result": "4.442882938158366",
+  "error_exit_test": "passed (ZeroDivisionError, exit 1)",
+  "gui_start_and_close": "passed",
+  "python_on_path": false,
+  "measurement": "single local run; onefile extraction included"
+}
+

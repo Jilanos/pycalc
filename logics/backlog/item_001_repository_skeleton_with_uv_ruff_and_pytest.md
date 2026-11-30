@@ -1,19 +1,21 @@
 ## item_001_repository_skeleton_with_uv_ruff_and_pytest - Repository skeleton with uv, ruff and pytest
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
-> Understanding: 90%
-> Confidence: 85%
-> Progress: 0%
+> Status: Done
+> Understanding: 100%
+> Confidence: 100%
+> Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 15:26:46
+> Owner: Paul
 
 # AI Context
-- Summary: (unfilled: replace before this doc is used)
+- Summary: Establish an installable src-layout package and reproducible cross-platform checks.
 - Keywords: repository, skeleton, ruff, pytest
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: Installing tooling or validating the initial package on Linux and Windows.
+- Skip when: Implementing interpreter or GUI behaviour.
 
 # Problem
 - The repo only holds Logics; there is no Python project to build on.
@@ -42,9 +44,14 @@
 
 # Priority
 - Priority: Medium
-- Rationale: Set by scaffold input or defaulted for grooming.
+- Rationale: Required foundation for every subsequent delivery slice.
 
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 
+# Validation
+- 2026-11-30: Linux Python 3.14.4 and Windows Python 3.14.7: `uv sync --locked --all-groups`, `uv run pytest` (1 passed), `uv run ruff check`, `uv run ruff format --check` passed.
+- Windows commands executed through `cmd.exe /c` after copying pyproject, lockfile, source and tests to the Windows build folder.
+- The subprocess test imports the installed package outside the checkout and verifies headless module startup.
+- `customtkinter` is locked as a runtime dependency; application entry point remains a placeholder within this slice scope.

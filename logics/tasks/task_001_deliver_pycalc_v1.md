@@ -1,25 +1,27 @@
 ## task_001_deliver_pycalc_v1 - Deliver PyCalc v1
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
-> Understanding: 90%
-> Confidence: 85%
-> Progress: 0%
+> Status: In progress
+> Understanding: 100%
+> Confidence: 95%
+> Progress: 17%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
+> Owner: Paul
+> Indicators reviewed: 2026-11-30 15:26:45
 
 # AI Context
-- Summary: (unfilled: replace before this doc is used)
+- Summary: Deliver six ordered slices, committing each validated item.
 - Keywords: deliver, pycalc
-- Use when: (unfilled: replace before this doc is used)
-- Skip when: (unfilled: replace before this doc is used)
+- Use when: Continuing PyCalc v1 delivery from the next Ready backlog item.
+- Skip when: Working on unrelated features.
 
 # Context
 - Orchestrate the scaffolded request chain and keep sibling implementation slices linked.
 
 # Plan
-- [ ] 1. Item 1: skeleton and tooling.
+- [x] 1. Item 1: skeleton and tooling.
 - [ ] 2. Item 2: interpreter core with tests (depends on 1).
 - [ ] 3. Item 3: CustomTkinter window (depends on 2).
 - [ ] 4. Item 4: history and persistence (depends on 3).
@@ -52,10 +54,15 @@
 - request-AC6 -> `item_006_readme_and_usage_guide`. Proof deferred to slice closeout.
 
 # Validation
-- (no validation recorded yet)
+- Item 001, 2026-11-30: `uv sync --locked --all-groups`, `uv run pytest` (1 passed), `uv run ruff check` and `uv run ruff format --check` passed on Linux Python 3.14.4.
+- Same checks passed through `cmd.exe /c` in the Windows build folder with Windows Python 3.14.7 (1 test passed).
+- The package test starts `python -m pycalc` outside the repository without a display.
 
 # Report
-- Not started.
+- Item 001 delivered: src-layout package, placeholder module/console entry point, locked CustomTkinter dependency, pytest and Ruff tooling.
+- One-scope run budget: stop after item 001; continue with item 002 in the next run.
+- Windows copy: `C:\Users\Paul\dev\pycalc-build`. No executable built yet (item 005).
+- Manual checks for Paul after items 003–005: window layout at 420x560, colours and readability, keyboard shortcuts, clipboard, always-on-top, history/settings across restarts, and double-click launch on Windows without Python.
 
 # Links
 - Request: `req_000_pycalc_python_console_calculator_as_a_windows_exe`
@@ -65,4 +72,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

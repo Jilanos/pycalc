@@ -1,12 +1,13 @@
 ## req_003_pycalc_v1_3_visual_polish_and_windows_release - PyCalc v1.3 visual polish and Windows release
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Draft
+> Status: Done
 > Understanding: 100%
 > Confidence: 90%
 > Complexity: Medium
 > Theme: Desktop polish
 > Reminder: Update status/understanding/confidence and linked backlog/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 18:13:40
 
 # AI Context
 - Summary: Preserve the cached panel and previous release history while polishing Windows delivery.

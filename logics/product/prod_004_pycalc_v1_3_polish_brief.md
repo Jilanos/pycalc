@@ -1,12 +1,12 @@
 ## prod_004_pycalc_v1_3_polish_brief - PyCalc v1.3 polish brief
 > Date: 2026-11-30
-> Status: Proposed
+> Status: Settled
 > Related request: `req_003_pycalc_v1_3_visual_polish_and_windows_release`
 > Related backlog: `item_015_polish_and_release_pycalc_v1_3`
 > Related task: `task_004_deliver_pycalc_v1_3`
 > Related architecture: (none yet)
 > Reminder: Update status, linked refs, scope, decisions, success signals, and open questions when you edit this doc.
-> Indicators reviewed: 2026-11-30 18:10:59
+> Indicators reviewed: 2026-11-30 18:13:41
 
 # Overview
 A crisp pocket Python calculator ready to download and launch.
@@ -41,5 +41,5 @@ flowchart LR
 ```
 
 # References
-- Product back-reference: `req_003_pycalc_v1_3_visual_polish_and_windows_release`
+- Product back-reference: `item_015_polish_and_release_pycalc_v1_3`
 - Task back-reference: `task_004_deliver_pycalc_v1_3`

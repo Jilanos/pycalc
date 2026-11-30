@@ -11,7 +11,9 @@ from pycalc.widgets import WindowImage
 
 class CommandsPanel(ctk.CTkFrame):
     def __init__(self, master, *, entries, copy, insert):
-        super().__init__(master, width=338, corner_radius=12)
+        super().__init__(
+            master, width=338, corner_radius=12, fg_color=("#eef2f8", "#232b38")
+        )
         self.grid_propagate(False)
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(2, weight=1)
@@ -177,7 +179,7 @@ class CommandsPanel(ctk.CTkFrame):
     def update_colors(self):
         for section in self.sections:
             section["body"].configure(
-                bg="#2b2b2b" if ctk.get_appearance_mode() == "Dark" else "#dbdbdb"
+                bg="#232b38" if ctk.get_appearance_mode() == "Dark" else "#eef2f8"
             )
         for card in self.cards:
             self.paint_card(card)

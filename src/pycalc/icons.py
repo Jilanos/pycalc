@@ -7,6 +7,44 @@ from PIL import Image, ImageDraw
 SCALE = 6
 
 
+def action_icon(name, color):
+    """18px line icons from geometric paths, without a symbol font."""
+    image = Image.new("RGBA", (18 * SCALE, 18 * SCALE))
+    draw = ImageDraw.Draw(image)
+
+    def line(points):
+        draw.line(
+            [(x * SCALE, y * SCALE) for x, y in points],
+            fill=color,
+            width=round(1.5 * SCALE),
+            joint="curve",
+        )
+
+    if name == "clear":
+        line([(3, 10), (10, 3), (16, 9), (10, 15), (7, 15), (3, 10)])
+        line([(7, 6), (13, 12)])
+        line([(10, 15), (16, 15)])
+    elif name == "copy":
+        line([(6, 5), (6, 2), (16, 2), (16, 12), (13, 12)])
+        line([(2, 6), (12, 6), (12, 16), (2, 16), (2, 6)])
+    elif name == "reset":
+        draw.arc(
+            (3 * SCALE, 3 * SCALE, 16 * SCALE, 16 * SCALE),
+            215,
+            520,
+            fill=color,
+            width=round(1.5 * SCALE),
+        )
+        line([(2, 3), (2, 8), (7, 8)])
+    elif name == "stop":
+        draw.rounded_rectangle(
+            (4 * SCALE, 4 * SCALE, 14 * SCALE, 14 * SCALE), radius=SCALE, fill=color
+        )
+    else:
+        raise ValueError(f"Unknown icon: {name}")
+    return image
+
+
 def chevron(expanded, color):
     image = Image.new("RGBA", (16 * SCALE, 16 * SCALE))
     draw = ImageDraw.Draw(image)

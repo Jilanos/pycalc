@@ -185,14 +185,15 @@ def test_commands_cached_sections_insert_and_toggle(app):
     assert panel.cards[0].labels[0].cget("fg") == "#243247"
 
 
-def test_pills_layout_focus_tooltip_and_stop(app):
+def test_tonal_actions_layout_focus_tooltip_and_stop(app):
     app.deiconify()
     app.geometry("420x560")
     app.update()
     assert app.action_columns == 2
     for button in app.action_buttons:
-        assert button.cget("corner_radius") == 16
-        assert button.cget("fg_color") == "transparent"
+        assert button.cget("corner_radius") == 8
+        assert button.cget("border_width") == 0
+        assert button.cget("fg_color") != "transparent"
         assert button.winfo_x() + button.winfo_width() <= app.controls.winfo_width()
         button.focus_in()
         assert button.cget("border_width") == 2
@@ -200,9 +201,13 @@ def test_pills_layout_focus_tooltip_and_stop(app):
         assert button.tooltip_window is not None
         button.focus_out()
         assert button.tooltip_window is None
+        assert button.cget("border_width") == 0
+    assert app.copy_button.cget("fg_color") != app.clear_button.cget("fg_color")
     assert app.stop_button.cget("state") == "disabled"
+    assert app.stop_button.cget("fg_color") != app.stop_button.fill
     submit(app, "__import__('time').sleep(1)")
     assert app.stop_button.cget("state") == "normal"
+    assert app.stop_button.cget("fg_color") == app.stop_button.fill
     app.after(100, app.stop_button.activate)
     wait(app)
     assert "KeyboardInterrupt" in app.output.get("1.0", "end")
@@ -212,3 +217,26 @@ def test_pills_layout_focus_tooltip_and_stop(app):
     app.geometry("700x560")
     app.update()
     assert app.action_columns == 4
+    assert (
+        max(b.winfo_width() for b in app.action_buttons)
+        - min(b.winfo_width() for b in app.action_buttons)
+        <= 1
+    )
+
+
+def test_bottom_bar_fits_and_closed_panel_settings(app):
+    import tkinter.font as font
+
+    app.deiconify()
+    app.geometry("420x560")
+    app.update()
+    assert app.status.master is app.top_switch.master is app.bottom_bar
+    assert abs(app.status.winfo_y() - app.top_switch.winfo_y()) < 4
+    actual_font = font.Font(root=app, font=app.status._label.cget("font"))
+    assert actual_font.measure(app.status.cget("text")) <= app.status.winfo_width()
+    app.toggle_help()
+    app.update()
+    assert app.closed_panel_geometry().startswith("420x560")
+    app.toggle_help()
+    app.update()
+    assert app.help_panel.winfo_x() >= app.winfo_width()

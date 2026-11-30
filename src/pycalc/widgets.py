@@ -1,9 +1,9 @@
-"""Keyboard-accessible outline action button with a delayed tooltip."""
+"""DPI-aware controls with keyboard focus and delayed tooltips."""
 
 import customtkinter as ctk
 from PIL import Image, ImageTk
 
-from pycalc.icons import theme_track
+from pycalc.icons import action_icon, theme_track
 
 
 class WindowImage(ctk.CTkImage):
@@ -62,21 +62,43 @@ class ThemeSlider(ctk.CTkButton):
         return "break"
 
 
-class PillButton(ctk.CTkButton):
-    def __init__(self, master, *, tooltip, danger=False, **kwargs):
-        self.outline = ("#b42323", "#ff9797") if danger else ("#637083", "#9baabe")
+class ActionButton(ctk.CTkButton):
+    def __init__(self, master, *, tooltip, icon, primary=False, danger=False, **kwargs):
+        self.danger = danger
+        self.tone = (
+            ("#9a1830", "#ffbdc8")
+            if danger
+            else (("#0d4694", "#c5ddff") if primary else ("#26374d", "#edf3fc"))
+        )
+        self.fill = (
+            ("#fce1e4", "#512b34")
+            if danger
+            else (("#dbeafe", "#263f64") if primary else ("#e7edf6", "#303b4d"))
+        )
+        self.icon_normal = WindowImage(
+            master,
+            light_image=action_icon(icon, self.tone[0]),
+            dark_image=action_icon(icon, self.tone[1]),
+            size=(18, 18),
+        )
+        self.icon_disabled = WindowImage(
+            master,
+            light_image=action_icon(icon, "#687486"),
+            dark_image=action_icon(icon, "#8994a7"),
+            size=(18, 18),
+        )
         super().__init__(
             master,
-            height=32,
-            corner_radius=16,
-            border_width=1,
-            border_color=self.outline,
-            fg_color="transparent",
-            hover_color=("#fce5e5", "#502b32") if danger else ("#dce5ef", "#303e50"),
-            text_color=self.outline,
-            text_color_disabled=("#927e7e", "#87767a")
-            if danger
-            else ("#80858c", "#7d858f"),
+            height=36,
+            corner_radius=8,
+            border_width=0,
+            border_color=("#145bb4", "#94bfff"),
+            fg_color=self.fill,
+            hover_color=("#f7cad1", "#693540") if danger else ("#c8defb", "#3d5475"),
+            text_color=self.tone,
+            text_color_disabled=("#687486", "#8994a7"),
+            image=self.icon_normal,
+            font=("Segoe UI", 13),
             **kwargs,
         )
         self.tooltip_text = tooltip
@@ -91,6 +113,14 @@ class PillButton(ctk.CTkButton):
         self.bind("<Leave>", self.hide_tooltip, add="+")
         self.bind("<Button-1>", self.hide_tooltip, add="+")
         self.bind("<Destroy>", self.hide_tooltip, add="+")
+        self.configure(state=self.cget("state"))
+
+    def configure(self, **kwargs):
+        if "state" in kwargs:
+            disabled = kwargs["state"] == "disabled"
+            kwargs["image"] = self.icon_disabled if disabled else self.icon_normal
+            kwargs["fg_color"] = ("#eef1f5", "#292e38") if disabled else self.fill
+        super().configure(**kwargs)
 
     def activate(self, event=None):
         self.invoke()  # CTk ignores invocation while disabled.
@@ -101,7 +131,7 @@ class PillButton(ctk.CTkButton):
         self.schedule_tooltip()
 
     def focus_out(self, event=None):
-        self.configure(border_width=1, border_color=self.outline)
+        self.configure(border_width=0)
         self.hide_tooltip()
 
     def schedule_tooltip(self, event=None):

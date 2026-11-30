@@ -4,7 +4,7 @@
 > Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 50%
+> Progress: 75%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
@@ -23,7 +23,7 @@
 # Plan
 - [x] 1. Theme slider.
 - [x] 2. Usual commands panel.
-- [ ] 3. Buttons and bottom bar.
+- [x] 3. Buttons and bottom bar.
 - [ ] 4. Rebuild and docs.
 - [ ] ADR 009 checkpoint: update affected Logics docs during each meaningful wave and leave the repo commit-ready.
 - [ ] Keep commit creation under operator control; do not force one commit per micro-step.
@@ -64,3 +64,6 @@
 
 # Wave 2
 - Item 012 delivered. Warm panel opens: 40 samples, maximum 65.07ms including layout/paint. Both themes captured and inspected; 59 Windows tests pass.
+
+# Wave 3
+- Item 013 delivered and visually inspected in both themes, narrow/wide and running. 62 Windows tests pass, including contrast and bottom-bar fit.

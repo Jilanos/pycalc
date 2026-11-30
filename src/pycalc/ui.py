@@ -12,7 +12,7 @@ import customtkinter as ctk
 from pycalc.commands import CommandsPanel
 from pycalc.engine import Session
 from pycalc.storage import Store
-from pycalc.widgets import PillButton, ThemeSlider
+from pycalc.widgets import ActionButton, ThemeSlider
 
 COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="utf-8"))
 
@@ -48,7 +48,15 @@ class Calculator(ctk.CTk):
         )
         self.theme_switch.pack(side="left")
         self.help_button = ctk.CTkButton(
-            self.header, text=COPY["action_help"], width=164, command=self.toggle_help
+            self.header,
+            text=COPY["action_help"],
+            width=164,
+            height=34,
+            corner_radius=8,
+            fg_color=("#dbeafe", "#263f64"),
+            hover_color=("#c8defb", "#31517b"),
+            text_color=("#0d4694", "#c5ddff"),
+            command=self.toggle_help,
         )
         self.help_button.pack(side="right")
         self.help_panel = None
@@ -56,12 +64,30 @@ class Calculator(ctk.CTk):
         self.bind("<Configure>", self.position_panel, add="+")
         self.bind("<F1>", self.toggle_help)
         font = ("Consolas", 14)
-        self.output = ctk.CTkTextbox(self, font=font, wrap="word")
+        self.configure(fg_color=("#f3f5f9", "#1b2029"))
+        self.output = ctk.CTkTextbox(
+            self,
+            font=font,
+            wrap="word",
+            fg_color=("#ffffff", "#202631"),
+            text_color=("#243247", "#e5edf9"),
+            corner_radius=10,
+        )
         self.output.grid(row=1, column=0, sticky="nsew", padx=12, pady=(12, 6))
         self.append(COPY["console_welcome"], "result")
         self.prompt = ctk.CTkLabel(self, text=">>>", anchor="w", font=font)
         self.prompt.grid(row=2, column=0, sticky="ew", padx=14)
-        self.input = ctk.CTkTextbox(self, height=90, font=font, wrap="none")
+        self.input = ctk.CTkTextbox(
+            self,
+            height=90,
+            font=font,
+            wrap="none",
+            corner_radius=10,
+            fg_color=("#ffffff", "#202631"),
+            text_color=("#243247", "#e5edf9"),
+            border_width=1,
+            border_color=("#b5c2d5", "#4c5d75"),
+        )
         self.input.grid(row=3, column=0, sticky="ew", padx=12, pady=(0, 6))
         self.input.bind("<Return>", self.on_enter)
         self.input.bind("<Shift-Return>", self.on_newline)
@@ -72,30 +98,35 @@ class Calculator(ctk.CTk):
         controls.grid(row=4, column=0, sticky="ew", padx=12)
         self.controls = controls
         controls.grid_columnconfigure((0, 1), weight=1)
-        self.clear_button = PillButton(
+        self.clear_button = ActionButton(
             controls,
-            text="⌫  " + COPY["action_clear"],
+            text=COPY["action_clear"],
+            icon="clear",
             tooltip=COPY["tooltip_clear"],
             width=70,
             command=self.clear,
         )
-        self.copy_button = PillButton(
+        self.copy_button = ActionButton(
             controls,
-            text="⧉  " + COPY["action_copy"],
+            text=COPY["action_copy"],
+            icon="copy",
+            primary=True,
             tooltip=COPY["tooltip_copy"],
             width=95,
             command=self.copy_result,
         )
-        self.reset_button = PillButton(
+        self.reset_button = ActionButton(
             controls,
-            text="↺  " + COPY["action_reset"],
+            text=COPY["action_reset"],
+            icon="reset",
             tooltip=COPY["tooltip_reset"],
             width=70,
             command=self.reset,
         )
-        self.stop_button = PillButton(
+        self.stop_button = ActionButton(
             controls,
-            text="■  " + COPY["action_interrupt"],
+            text=COPY["action_interrupt"],
+            icon="stop",
             tooltip=COPY["tooltip_stop"],
             width=60,
             command=self.session.interrupt,
@@ -113,15 +144,30 @@ class Calculator(ctk.CTk):
         self.layout_actions()
         self.topmost = tk.BooleanVar(value=settings.get("topmost", False))
         self.apply_topmost()
+        self.bottom_bar = ctk.CTkFrame(self, fg_color="transparent", height=32)
+        self.bottom_bar.grid(row=5, column=0, sticky="ew", padx=14, pady=(6, 10))
         self.top_switch = ctk.CTkSwitch(
-            self,
+            self.bottom_bar,
             text=COPY["setting_topmost"],
             variable=self.topmost,
             command=self.apply_topmost,
+            font=("Segoe UI", 11),
+            switch_width=30,
+            switch_height=16,
+            width=112,
         )
-        self.top_switch.grid(row=5, column=0, sticky="w", padx=14, pady=10)
-        self.status = ctk.CTkLabel(self, text=COPY["state_ready"], anchor="w")
-        self.status.grid(row=6, column=0, sticky="ew", padx=12, pady=(0, 8))
+        self.top_switch.pack(side="left", padx=(0, 10))
+        self.top_switch._canvas.configure(takefocus=1)
+        self.top_switch._canvas.bind("<space>", lambda e: self.top_switch.toggle())
+        self.status = ctk.CTkLabel(
+            self.bottom_bar,
+            text=COPY["state_ready"],
+            anchor="e",
+            width=1,
+            font=("Segoe UI", 11),
+            text_color=("#42536b", "#b5c6dd"),
+        )
+        self.status.pack(side="right", fill="x", expand=True)
         self.apply_theme()
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.after(30, self.poll)
@@ -134,7 +180,11 @@ class Calculator(ctk.CTk):
             return
         self.action_columns = columns
         for column in range(4):
-            self.controls.grid_columnconfigure(column, weight=int(column < columns))
+            self.controls.grid_columnconfigure(
+                column,
+                weight=int(column < columns),
+                uniform="actions" if column < columns else "",
+            )
         for index, button in enumerate(self.action_buttons):
             button.grid(
                 row=index // columns,

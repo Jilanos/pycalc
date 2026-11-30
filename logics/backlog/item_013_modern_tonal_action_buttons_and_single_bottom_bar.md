@@ -1,17 +1,17 @@
 ## item_013_modern_tonal_action_buttons_and_single_bottom_bar - Modern tonal action buttons and single bottom bar
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
+> Status: Done
 > Understanding: 90%
-> Confidence: 85%
-> Progress: 50%
+> Confidence: 95%
+> Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
 > Indicators reviewed: 2026-11-30 16:48:42
 
 # AI Context
-- Summary: (unfilled: replace before this doc is used)
+- Summary: Deliver tonal actions, geometric icons, text contrast and the shared bottom bar.
 - Keywords: modern, tonal, action, buttons, single, bottom, bar
 - Use when: (unfilled: replace before this doc is used)
 - Skip when: (unfilled: replace before this doc is used)
@@ -48,3 +48,9 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Delivery
+- Tonal filled 36px action buttons, 8px radius, no resting outline. Geometric 6x vector-derived icons with DPI scaling; equal column widths, two rows at 420px and one at wide sizes. Copy uses the accent palette. Stop has a neutral disabled palette and red fill only while running; disabled Reset also dims its icon. Focus ring, Space/Enter activation and tooltips retained.
+- Status and Always on top share one bottom frame. Ready instructions fit at 420px, verified using actual rendered font metrics. Light/dark console surfaces, input border and command-panel surfaces now form one consistent palette.
+- Windows: 62 tests passed, including controls, real interruption, responsive widths, bottom-bar geometry, closed-panel settings and WCAG AA contrast >=4.5:1 for enabled action text (normal/hover), editor text, all console tags and status in both themes. Linux: 51 passed, Tk unavailable. Ruff check/format, language and review gates pass.
+- Critical visual review in both themes and at narrow/wide sizes: docs/v1.2-actions-{light,dark}.png and docs/v1.2-actions-{light,dark}-wide.png. Inspected crisp icon strokes, equal widths, aligned gaps, clear Copy emphasis and readable status. docs/v1.2-actions-running.png confirms active red Stop and dimmed Reset. No remaining visual defect found in this slice.

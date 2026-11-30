@@ -4,12 +4,12 @@
 > Status: In progress
 > Understanding: 100%
 > Confidence: 95%
-> Progress: 83%
+> Progress: 100%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
 > Owner: Paul
-> Indicators reviewed: 2026-11-30 15:39:57
+> Indicators reviewed: 2026-11-30 15:41:16
 
 # AI Context
 - Summary: Deliver six ordered slices, committing each validated item.
@@ -26,10 +26,10 @@
 - [x] 3. Item 3: CustomTkinter window (depends on 2).
 - [x] 4. Item 4: history and persistence (depends on 3).
 - [x] 5. Item 5: Windows exe build and smoke test (depends on 3, best after 4).
-- [ ] 6. Item 6: README (last).
-- [ ] ADR 009 checkpoint: update affected Logics docs during each meaningful wave and leave the repo commit-ready.
-- [ ] Keep commit creation under operator control; do not force one commit per micro-step.
-- [ ] GATE: do not close until lint, audit, and scaffold validation pass.
+- [x] 6. Item 6: README (last).
+- [x] ADR 009 checkpoint: update affected Logics docs during each meaningful wave and leave the repo commit-ready.
+- [x] Keep commit creation under operator control; do not force one commit per micro-step.
+- [x] GATE: do not close until lint, audit, and scaffold validation pass.
 
 # Backlog
 - `item_001_repository_skeleton_with_uv_ruff_and_pytest`
@@ -40,20 +40,21 @@
 - `item_006_readme_and_usage_guide`
 
 # Definition of Done (DoD)
-- [ ] Generated request, product, backlog, and task docs are present.
-- [ ] Context-pack handoff is available when requested.
-- [ ] Validation passes.
-- [ ] Meaningful waves followed ADR 009: affected docs updated and the repo left commit-ready without automatic commits.
+- [x] Generated request, product, backlog, and task docs are present.
+- [x] Context-pack handoff is available when requested.
+- [x] Validation passes.
+- [x] Meaningful waves followed ADR 009: affected docs updated and the repo left commit-ready without automatic commits.
 
 # AC Traceability
-- request-AC1 -> `item_001_repository_skeleton_with_uv_ruff_and_pytest`. Proof deferred to slice closeout.
-- request-AC2 -> `item_002_interpreter_core_with_python_console_semantics`. Proof deferred to slice closeout.
-- request-AC3 -> `item_003_customtkinter_calculator_window`. Proof deferred to slice closeout.
-- request-AC4 -> `item_004_input_history_and_settings_persistence`. Proof deferred to slice closeout.
-- request-AC5 -> `item_005_windows_exe_build_and_smoke_test`. Proof deferred to slice closeout.
-- request-AC6 -> `item_006_readme_and_usage_guide`. Proof deferred to slice closeout.
+- request-AC1 -> This task. Proof: AC1-AC2: source tests and Ruff passed on Linux and Windows; AC3-AC4: Windows widget, responsiveness and persistence tests passed with screenshot, remaining visual checks explicitly deferred by owner; AC5: Windows exe and isolated-PATH smoke passed; AC6: README checked against shipped code and build scripts. Linux 11 passed, Windows 14 passed. Code commits ca45dac, e5c6d06, fd96f42, 4b59bdc, db24f92; detailed results in task Validation and docs/build-windows.json. Source: `docs/build-windows.json`
+- request-AC2 -> This task. Proof: AC1-AC2: source tests and Ruff passed on Linux and Windows; AC3-AC4: Windows widget, responsiveness and persistence tests passed with screenshot, remaining visual checks explicitly deferred by owner; AC5: Windows exe and isolated-PATH smoke passed; AC6: README checked against shipped code and build scripts. Linux 11 passed, Windows 14 passed. Code commits ca45dac, e5c6d06, fd96f42, 4b59bdc, db24f92; detailed results in task Validation and docs/build-windows.json. Source: `docs/build-windows.json`
+- request-AC3 -> This task. Proof: AC1-AC2: source tests and Ruff passed on Linux and Windows; AC3-AC4: Windows widget, responsiveness and persistence tests passed with screenshot, remaining visual checks explicitly deferred by owner; AC5: Windows exe and isolated-PATH smoke passed; AC6: README checked against shipped code and build scripts. Linux 11 passed, Windows 14 passed. Code commits ca45dac, e5c6d06, fd96f42, 4b59bdc, db24f92; detailed results in task Validation and docs/build-windows.json. Source: `docs/build-windows.json`
+- request-AC4 -> This task. Proof: AC1-AC2: source tests and Ruff passed on Linux and Windows; AC3-AC4: Windows widget, responsiveness and persistence tests passed with screenshot, remaining visual checks explicitly deferred by owner; AC5: Windows exe and isolated-PATH smoke passed; AC6: README checked against shipped code and build scripts. Linux 11 passed, Windows 14 passed. Code commits ca45dac, e5c6d06, fd96f42, 4b59bdc, db24f92; detailed results in task Validation and docs/build-windows.json. Source: `docs/build-windows.json`
+- request-AC5 -> This task. Proof: AC1-AC2: source tests and Ruff passed on Linux and Windows; AC3-AC4: Windows widget, responsiveness and persistence tests passed with screenshot, remaining visual checks explicitly deferred by owner; AC5: Windows exe and isolated-PATH smoke passed; AC6: README checked against shipped code and build scripts. Linux 11 passed, Windows 14 passed. Code commits ca45dac, e5c6d06, fd96f42, 4b59bdc, db24f92; detailed results in task Validation and docs/build-windows.json. Source: `docs/build-windows.json`
+- request-AC6 -> This task. Proof: AC1-AC2: source tests and Ruff passed on Linux and Windows; AC3-AC4: Windows widget, responsiveness and persistence tests passed with screenshot, remaining visual checks explicitly deferred by owner; AC5: Windows exe and isolated-PATH smoke passed; AC6: README checked against shipped code and build scripts. Linux 11 passed, Windows 14 passed. Code commits ca45dac, e5c6d06, fd96f42, 4b59bdc, db24f92; detailed results in task Validation and docs/build-windows.json. Source: `docs/build-windows.json`
 
 # Validation
+- Item 006: README verified against code and evidence; French report updated in place.
 - Item 005: Windows onefile build and isolated-PATH smoke passed; 13,177,193 bytes, GUI 0.797 s, headless 1.288 s, expected result 4.442882938158366. Evidence in `docs/build-windows.json` and `.log`. Final source suite: Windows 14 passed, Linux 11 passed (Tk skipped).
 - Item 004: persistence and recall delivered; Linux 10 passed, Windows 13 passed; Ruff passed.
 - Item 003: real Windows widgets passed (8 tests total); `docs/pycalc-windows.png` captured. Linux core passed (6); Linux Tk absent.
@@ -66,7 +67,18 @@
 - Item 001 delivered: src-layout package, placeholder module/console entry point, locked CustomTkinter dependency, pytest and Ruff tooling.
 - Owner override 2026-11-30: deliver remaining slices consecutively, committing each.
 - Windows build copy: `C:\Users\Paul\dev\pycalc-build`; final binary also at `dist/PyCalc.exe`.
-- Manual checks for Paul after items 003–005: window layout at 420x560, colours and readability, keyboard shortcuts, clipboard, always-on-top, history/settings across restarts, and double-click launch on Windows without Python.
+
+# Manual checks for Paul
+Owner-authorized automation substitutes for visual checks during delivery. The following remain manual:
+- [ ] Readability, colours and layout at 420x560 and after resizing.
+- [ ] Physical Enter, Shift+Enter, Up/Down and Ctrl+C shortcuts.
+- [ ] Copy/paste a result into another application.
+- [ ] Always-on-top behavior over another application.
+- [ ] Actual window placement and history after a normal restart.
+- [ ] Explorer double-click and unsigned-exe prompt on Windows; a machine with no Python installed if available.
+
+Widget callbacks, clipboard contents, topmost flag, history/settings reload and real GUI startup were automated successfully. The smoke removes Python from PATH; a separate clean Windows installation was not available.
+
 
 # Links
 - Request: `req_000_pycalc_python_console_calculator_as_a_windows_exe`

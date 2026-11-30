@@ -1,24 +1,31 @@
 # PyCalc v1 : rapport du 30 novembre 2026
 
-Livraison partielle : item_001 terminé et clôturé. La limite d'un périmètre
-par exécution réserve les items 002 à 006 aux prochaines exécutions, dans l'ordre.
-La tâche globale reste en cours (17 %).
+Livraison des items 001 à 006 : console Python, fenêtre sombre CustomTkinter,
+historique de 500 saisies, réglages persistants, exécutable Windows et README.
+Expressions, affectations, blocs, `_`, print, erreurs, reset, copie du résultat,
+interruption et fenêtre toujours au premier plan sont disponibles.
 
-- Fonctionnel : projet uv verrouillé, paquet `src/pycalc`, lancement sans fenêtre
-  par `uv run python -m pycalc`, dépendance CustomTkinter, pytest et Ruff.
-  Le point d'entrée est encore vide ; aucun calcul n'est disponible.
-- Vérifications Linux Python 3.14.4 et Windows Python 3.14.7 :
-  synchronisation verrouillée, pytest (1 test réussi sur chaque système),
-  lint Ruff et formatage réussis. Le test lance le paquet installé hors du dépôt.
-- Copie Windows : `C:\Users\Paul\dev\pycalc-build`, prête pour la suite.
-- Exécutable prévu : `dist/PyCalc.exe`. Absent à ce stade ; taille et temps
-  de démarrage non mesurés. Construction Windows prévue à l'item_005.
-- Smoke test du calcul `sqrt(2)*pi` : non exécuté, dépend des items 002 et 005.
-- Contrôles manuels restants pour Paul après livraison de l'interface : lisibilité
-  à 420×560, couleurs, raccourcis, presse-papiers, fenêtre toujours au premier plan,
-  historique et réglages après relancement, ouverture par double-clic sans Python.
-- Décisions : Python ≥3.14, paquet src installé avec Hatchling, dépendances
-  reproductibles par `uv.lock`, test de démarrage indépendant de l'affichage.
-  Travail sur `main`, commits locaux uniquement.
-
-Prochaine étape : `item_002_interpreter_core_with_python_console_semantics`.
+- Exécutable local : `dist/PyCalc.exe` ; copie Windows :
+  `C:\Users\Paul\dev\pycalc-build\dist\PyCalc.exe`. Aucun Python requis pour l’utiliser.
+- Taille : **13 177 193 octets (12,57 Mio)**. Démarrage jusqu’à fenêtre visible :
+  **0,797 s** ; lancement/calcul/arrêt headless : **1,288 s**. Une mesure locale
+  par cas, extraction onefile comprise ; ce ne sont pas des garanties de performance.
+- Smoke test réussi sans Python dans le PATH : `sqrt(2)*pi` donne
+  **4.442882938158366** sur stdout et fichier UTF-8 ; division par zéro : code 1 ;
+  ouverture et fermeture réelles de la fenêtre avec sauvegarde des réglages réussies.
+- Vérifications finales : Windows Python 3.14.7, **14 tests réussis** ; Linux
+  Python 3.14.4, **11 tests réussis**, tests Tk ignorés car Tk absent sur Linux.
+  Ruff, formatage et contrat de langue passent. Capture : `docs/pycalc-windows.png`.
+  Preuves du build : `docs/build-windows.json` et `docs/build-windows.log`.
+- À vérifier manuellement par Paul : confort à 420×560 et au redimensionnement,
+  lisibilité/couleurs, vraies touches Enter/Shift+Enter/Up/Down/Ctrl+C,
+  presse-papiers vers une autre application, priorité au premier plan,
+  position après redémarrage et double-clic dans l’Explorateur.
+  Les widgets et le lancement sont automatisés ; ces contrôles visuels restent ouverts.
+- Décisions : Python 3.14, moteur `InteractiveConsole`, CustomTkinter,
+  math/cmath/statistics préchargés, historique/réglages JSON dans AppData,
+  aucune sauvegarde des variables. Délai coopératif de 5 s : les boucles Python
+  s’interrompent ; un appel natif bloqué doit rendre la main. Build PyInstaller
+  Windows onefile/windowed, icône et ressources embarquées. Pas de pip au runtime.
+- Travail sur `main`, un commit local après chaque item ; aucun push.
+  La dérogation du propriétaire autorise l’enchaînement du plan complet.

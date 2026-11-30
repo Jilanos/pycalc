@@ -1,7 +1,7 @@
 ## req_000_pycalc_python_console_calculator_as_a_windows_exe - PyCalc: Python console calculator as a Windows exe
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Draft
+> Status: Done
 > Understanding: 90%
 > Confidence: 85%
 > Complexity: Medium
@@ -58,4 +58,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

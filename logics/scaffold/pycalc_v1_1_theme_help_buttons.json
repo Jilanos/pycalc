@@ -1,0 +1,78 @@
+{
+ "title": "PyCalc v1.1: light/dark toggle, help side panel, pill buttons",
+ "references": ["src/pycalc", "README.md", "docs/pycalc-windows.png"],
+ "request": {
+  "complexity": "Medium",
+  "theme": "Desktop calculator",
+  "needs": [
+   "Switch between light and dark themes with a clickable slider showing a sun and a moon.",
+   "Open a side panel listing every usual calculation shortcut for people who do not know Python.",
+   "Replace the current plain buttons with nicer pill buttons."
+  ],
+  "context": [
+   "Owner review of v1 on 30/11/2026: v1 works; the four buttons Clear, Copy result, Reset and Stop look ugly.",
+   "Button style chosen by the owner: ghost pill buttons, rounded, thin outline, transparent fill that fills on hover, icon plus short word (Copy, Reset, Clear, Stop) under the input box, two per row when narrow; Stop turns red and is only active during a computation.",
+   "Theme toggle: a small slider-style switch in the header with a sun and a moon, toggled by click (and keyboard), choice persisted with the other settings; both themes keep the input/result/error colour roles readable.",
+   "Help panel: opens and closes from a header button and a shortcut (F1), slides in on the right side of the window (window widens or panel overlays when narrow), searchable, grouped sections, each entry shows syntax, short explanation and example; clicking an entry inserts the example in the input box."
+  ],
+  "acceptance_criteria": [
+   "AC1: A sun/moon slider in the header switches light and dark themes instantly on click or Space; the choice survives a restart; contrast stays readable for input, result and error lines in both themes.",
+   "AC2: An F1 or header-button side panel lists, in grouped searchable sections, at least: arithmetic (+ - * / // % **, pow, divmod, operator precedence, scientific notation 1e-3, digit separator 1_000), roots and powers (sqrt, cbrt, x**(1/n), exp), absolute value and rounding (abs, round(x, n), floor, ceil, trunc), logarithms (log, log10, log2, log(x, base)), trigonometry in radians (sin cos tan, asin acos atan, atan2, hypot, degrees, radians, sin(radians(30))), constants (pi, e, tau, inf), integers (factorial, comb, perm, gcd, lcm, isqrt), complex numbers (j, cmath.sqrt(-1), abs and phase), statistics (mean, median, stdev, sum, min, max on lists), reuse (_ and variables), multi-line blocks with Shift+Enter, and number formatting (f\"{x:.3f}\", round). Clicking an entry inserts its example; every example runs without error in the engine (tested).",
+   "AC3: Clear, Copy, Reset and Stop are ghost pill buttons with icon and word, hover fill, keyboard focus ring, tooltips; Stop is red and enabled only while a computation runs; the layout holds at 420x560 px in both themes.",
+   "AC4: Tests cover theme persistence, help-entry insertion and that every help example evaluates; the Windows exe is rebuilt and smoke-tested; screenshots of both themes with the panel open are stored in docs/; README and report updated."
+  ]
+ },
+ "product": {
+  "title": "PyCalc product brief",
+  "overview": "Pocket Python console for quick calculations as a Windows exe, now friendlier for non-Python users.",
+  "goals": ["Make every common calculation discoverable without knowing Python.", "Pleasant look in light and dark."],
+  "non_goals": ["Autocompletion, syntax highlighting while typing, plotting."]
+ },
+ "backlog_items": [
+  {
+   "title": "Light/dark theme slider with sun and moon",
+   "complexity": "Low",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC1"],
+   "problem": ["Dark only; the owner wants a light option behind a clickable sun/moon slider."],
+   "scope_in": ["Header switch drawn as a slider with sun and moon icons, click and keyboard toggle, light palette for all widgets and colour roles, persisted setting, tests."],
+   "scope_out": ["Following the Windows system theme automatically (optional default only)."],
+   "acceptance_criteria": ["Toggle switches instantly, survives restart, both palettes readable; tests for persistence."]
+  },
+  {
+   "title": "Searchable help side panel with calculation shortcuts",
+   "complexity": "Medium",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC2"],
+   "problem": ["Users who do not know Python cannot guess how to write a power, a root or an arcsine."],
+   "scope_in": ["Data file of help entries (section, syntax, explanation, example), side panel opened by F1 and a header button, search box, grouped sections, click to insert the example, test that every example evaluates in the engine."],
+   "scope_out": ["Translations; the UI stays in English."],
+   "acceptance_criteria": ["All AC2 topics present; click inserts the example; the examples test passes."]
+  },
+  {
+   "title": "Ghost pill action buttons",
+   "complexity": "Low",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC3"],
+   "problem": ["The four action buttons look plain and heavy."],
+   "scope_in": ["Rounded outline buttons with icon and word, hover fill, focus ring, tooltips, Stop red and only enabled while running, responsive two-per-row layout."],
+   "scope_out": ["Other window chrome changes."],
+   "acceptance_criteria": ["Matches the chosen style in both themes at 420x560 px."]
+  },
+  {
+   "title": "Rebuild exe, screenshots and docs for v1.1",
+   "complexity": "Low",
+   "theme": "Desktop calculator",
+   "request_acs": ["AC4"],
+   "problem": ["The shipped exe and docs must reflect v1.1."],
+   "scope_in": ["Windows rebuild with the existing script, smoke test, screenshots light and dark with the panel open, README and logics/report-v1.md update."],
+   "scope_out": ["Installer or signing."],
+   "acceptance_criteria": ["New dist/PyCalc.exe passes the smoke test; screenshots and docs updated."]
+  }
+ ],
+ "orchestration_task": {
+  "title": "Deliver PyCalc v1.1",
+  "plan": ["Theme slider.", "Help side panel.", "Pill buttons.", "Rebuild, screenshots and docs."]
+ },
+ "context_pack": {"out": "logics/context-packs/pycalc_v1_1_theme_help_buttons.json", "mode": "summary-only", "profile": "normal"}
+}

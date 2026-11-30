@@ -3,8 +3,8 @@
 > Schema version: 1.0
 > Status: In progress
 > Understanding: 100%
-> Confidence: 90%
-> Progress: 0%
+> Confidence: 95%
+> Progress: 40%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
@@ -58,3 +58,8 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Wave 1
+- Rounded cached canvas geometry, vector icon concepts, title-bar icon, client-only DPI capture and per-user installer implemented.
+- First Windows build passed 63 tests, Ruff and frozen smoke without Python on PATH. All four client captures inspected; visual review corrected the effective corner radius before the final build.
+- A selected for blue/yellow contrast; seven ICO sizes from 16 to 256px are retained for every variant.

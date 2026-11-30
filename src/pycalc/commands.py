@@ -84,11 +84,30 @@ class CommandsPanel(ctk.CTkFrame):
 
     def new_item(self, tag, kind):
         item = {"tag": tag, "kind": kind}
-        item["background"] = self.canvas.create_rectangle(0, 0, 1, 1, width=1, tags=tag)
+        item["background"] = self.canvas.create_polygon(0, 0, 1, 1, width=1, tags=tag)
         self.canvas.tag_bind(tag, "<Button-1>", lambda e: self.activate(item))
         self.canvas.tag_bind(tag, "<Enter>", lambda e: self.paint(item, True))
         self.canvas.tag_bind(tag, "<Leave>", lambda e: self.paint(item))
         return item
+
+    def place_background(self, item):
+        # One cached shape per item preserves the panel's warm-open paint cost.
+        x1, y1, x2, y2 = item["bounds"]
+        r = 8  # Same logical radius as the action buttons, scaled with the canvas.
+        # Sample true quarter circles. Tk's quadratic smoothing would halve
+        # the visible radius at the ends of a straight edge.
+        points = []
+        for cx, cy, start in (
+            (x2 - r, y1 + r, -90),
+            (x2 - r, y2 - r, 0),
+            (x1 + r, y2 - r, 90),
+            (x1 + r, y1 + r, 180),
+        ):
+            for step in range(13):
+                angle = math.radians(start + step * 7.5)
+                points.extend((cx + r * math.cos(angle), cy + r * math.sin(angle)))
+        scale = self._get_widget_scaling()
+        self.canvas.coords(item["background"], *[v * scale for v in points])
 
     def _set_scaling(self, *args, **kwargs):
         super()._set_scaling(*args, **kwargs)
@@ -138,9 +157,7 @@ class CommandsPanel(ctk.CTkFrame):
         for section in self.sections:
             self.focus_items.append(section)
             section["bounds"] = (0, y, width - 2, y + 32)
-            self.canvas.coords(
-                section["background"], *[v * scale for v in section["bounds"]]
-            )
+            self.place_background(section)
             self.canvas.coords(section["arrow"], 8 * scale, (y + 8) * scale)
             self.canvas.coords(section["title"], 32 * scale, (y + 16) * scale)
             self.canvas.itemconfigure(
@@ -158,9 +175,7 @@ class CommandsPanel(ctk.CTkFrame):
                 x = (index % self.columns) * cell_width
                 top = y + (index // self.columns) * 74
                 card["bounds"] = (x, top, x + cell_width - 6, top + 68)
-                self.canvas.coords(
-                    card["background"], *[v * scale for v in card["bounds"]]
-                )
+                self.place_background(card)
                 entry = card["entry"]
                 texts = [
                     entry["syntax"],

@@ -90,8 +90,15 @@ def capture():
             with Image.open(root / args.output) as picture:
                 scale = app._get_window_scaling()
                 width = args.width + (args.panel_width if args.help_panel else 0)
-                if picture.width < width * scale or picture.height < 560 * scale:
+                expected = (round(width * scale), round(560 * scale))
+                if picture.size != expected:
                     fail(RuntimeError("Capture contains a minimized or cropped window"))
+                    return
+                if any(
+                    picture.getpixel((x, picture.height // 2))[:3] == (0, 0, 0)
+                    for x in (0, picture.width - 1)
+                ):
+                    fail(RuntimeError("Capture contains a black side band"))
                     return
             app.close()
 

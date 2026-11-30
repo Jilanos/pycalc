@@ -3,6 +3,7 @@
 import json
 import queue
 import re
+import sys
 import threading
 import tkinter as tk
 from importlib.resources import files
@@ -27,6 +28,8 @@ class Calculator(ctk.CTk):
         ctk.set_appearance_mode("dark")
         super().__init__()
         self.title(COPY["app_title"])
+        if sys.platform == "win32":
+            self.iconbitmap(str(files("pycalc").joinpath("app.ico")))
         self.store = store if store is not None else Store()
         self.history = self.store.load_history()
         settings = self.store.load_settings()

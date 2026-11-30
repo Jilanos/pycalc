@@ -147,3 +147,32 @@ def test_help_search_insert_and_toggle(app):
     app.update()
     assert app.help_panel is None
     assert app.geometry().startswith("420x560")
+
+
+def test_pills_layout_focus_tooltip_and_stop(app):
+    app.deiconify()
+    app.geometry("420x560")
+    app.update()
+    assert app.action_columns == 2
+    for button in app.action_buttons:
+        assert button.cget("corner_radius") == 16
+        assert button.cget("fg_color") == "transparent"
+        assert button.winfo_x() + button.winfo_width() <= app.controls.winfo_width()
+        button.focus_in()
+        assert button.cget("border_width") == 2
+        button.show_tooltip()
+        assert button.tooltip_window is not None
+        button.focus_out()
+        assert button.tooltip_window is None
+    assert app.stop_button.cget("state") == "disabled"
+    submit(app, "__import__('time').sleep(1)")
+    assert app.stop_button.cget("state") == "normal"
+    app.after(100, app.stop_button.activate)
+    wait(app)
+    assert "KeyboardInterrupt" in app.output.get("1.0", "end")
+    assert app.stop_button.cget("state") == "disabled"
+    app.clear_button.activate()
+    assert not app.output.get("1.0", "end").strip()
+    app.geometry("700x560")
+    app.update()
+    assert app.action_columns == 4

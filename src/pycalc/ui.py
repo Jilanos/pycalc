@@ -11,6 +11,7 @@ import customtkinter as ctk
 
 from pycalc.engine import Session
 from pycalc.storage import Store
+from pycalc.widgets import PillButton
 
 COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="utf-8"))
 
@@ -78,27 +79,47 @@ class Calculator(ctk.CTk):
         self.input.bind("<Down>", lambda event: self.recall(1))
         controls = ctk.CTkFrame(self, fg_color="transparent")
         controls.grid(row=4, column=0, sticky="ew", padx=12)
-        controls.grid_columnconfigure((0, 1, 2, 3), weight=1)
-        self.clear_button = ctk.CTkButton(
-            controls, text=COPY["action_clear"], width=70, command=self.clear
-        )
-        self.copy_button = ctk.CTkButton(
-            controls, text=COPY["action_copy"], width=95, command=self.copy_result
-        )
-        self.reset_button = ctk.CTkButton(
-            controls, text=COPY["action_reset"], width=70, command=self.reset
-        )
-        self.stop_button = ctk.CTkButton(
+        self.controls = controls
+        controls.grid_columnconfigure((0, 1), weight=1)
+        self.clear_button = PillButton(
             controls,
-            text=COPY["action_interrupt"],
+            text="⌫  " + COPY["action_clear"],
+            tooltip=COPY["tooltip_clear"],
+            width=70,
+            command=self.clear,
+        )
+        self.copy_button = PillButton(
+            controls,
+            text="⧉  " + COPY["action_copy"],
+            tooltip=COPY["tooltip_copy"],
+            width=95,
+            command=self.copy_result,
+        )
+        self.reset_button = PillButton(
+            controls,
+            text="↺  " + COPY["action_reset"],
+            tooltip=COPY["tooltip_reset"],
+            width=70,
+            command=self.reset,
+        )
+        self.stop_button = PillButton(
+            controls,
+            text="■  " + COPY["action_interrupt"],
+            tooltip=COPY["tooltip_stop"],
             width=60,
             command=self.session.interrupt,
+            danger=True,
             state="disabled",
         )
-        for column, button in enumerate(
-            (self.clear_button, self.copy_button, self.reset_button, self.stop_button)
-        ):
-            button.grid(row=0, column=column, padx=2)
+        self.action_buttons = (
+            self.clear_button,
+            self.copy_button,
+            self.reset_button,
+            self.stop_button,
+        )
+        self.action_columns = None
+        controls.bind("<Configure>", self.layout_actions)
+        self.layout_actions()
         self.topmost = tk.BooleanVar(value=settings.get("topmost", False))
         self.apply_topmost()
         self.top_switch = ctk.CTkSwitch(
@@ -114,6 +135,23 @@ class Calculator(ctk.CTk):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.after(30, self.poll)
         self.after(100, self.input.focus_set)
+
+    def layout_actions(self, event=None):
+        width = self.controls._reverse_widget_scaling(event.width) if event else 396
+        columns = 4 if width >= 560 else 2
+        if columns == self.action_columns:
+            return
+        self.action_columns = columns
+        for column in range(4):
+            self.controls.grid_columnconfigure(column, weight=int(column < columns))
+        for index, button in enumerate(self.action_buttons):
+            button.grid(
+                row=index // columns,
+                column=index % columns,
+                sticky="ew",
+                padx=3,
+                pady=3,
+            )
 
     def toggle_help(self, event=None):
         if self.help_panel is not None:

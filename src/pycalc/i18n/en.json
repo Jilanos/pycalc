@@ -2,7 +2,7 @@
   "app_title": "PyCalc",
   "console_welcome": "Python calculator · math, cmath, statistics ready\n",
   "action_clear": "Clear",
-  "action_copy": "Copy result",
+  "action_copy": "Copy",
   "action_reset": "Reset",
   "action_interrupt": "Stop",
   "setting_topmost": "Always on top",
@@ -16,5 +16,9 @@
   "help_title": "Calculation help",
   "help_search": "Search syntax or topic…",
   "help_empty": "No matching examples",
-  "help_hint": "Click an example to replace the editor contents."
+  "help_hint": "Click an example to replace the editor contents.",
+  "tooltip_clear": "Clear output; keep variables and history",
+  "tooltip_copy": "Copy the last expression result",
+  "tooltip_reset": "Reset variables and any unfinished block",
+  "tooltip_stop": "Interrupt the running calculation · Ctrl+C"
 }

@@ -1,14 +1,15 @@
 ## item_009_ghost_pill_action_buttons - Ghost pill action buttons
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
+> Status: Done
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 50%
+> Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:56:29
+> Indicators reviewed: 2026-11-30 15:59:13
+> Owner: Paul
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -48,3 +49,7 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Delivery
+- Ghost pills include icons, hover fill, focus outlines, Space/Enter activation and delayed tooltips. Two columns at 420px, four at wider console widths; Stop uses red and follows computation state.
+- Validation: Windows 57 tests passed, including responsive layout, focus/tooltip lifecycle and interruption; Linux 51 passed; Ruff/i18n passed.

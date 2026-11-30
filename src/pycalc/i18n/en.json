@@ -1,0 +1,15 @@
+{
+  "app_title": "PyCalc",
+  "console_welcome": "Python calculator · math, cmath, statistics ready\n",
+  "action_clear": "Clear",
+  "action_copy": "Copy result",
+  "action_reset": "Reset",
+  "action_interrupt": "Stop",
+  "setting_topmost": "Always on top",
+  "state_ready": "Ready · Enter: run · Shift+Enter: newline",
+  "state_busy": "Calculating…",
+  "state_more": "… Complete the block, then submit an empty line",
+  "state_clipboard": "Result copied",
+  "state_clipboard_error": "Clipboard unavailable",
+  "state_reset": "Session reset"
+}

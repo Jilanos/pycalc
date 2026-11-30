@@ -1,14 +1,15 @@
 ## item_003_customtkinter_calculator_window - CustomTkinter calculator window
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
-> Understanding: 90%
-> Confidence: 85%
-> Progress: 33%
+> Status: Done
+> Understanding: 100%
+> Confidence: 95%
+> Progress: 100%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:26:45
+> Indicators reviewed: 2026-11-30 15:30:38
+> Owner: Paul
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -48,3 +49,9 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+
+# Validation
+- 2026-11-30: Windows Python 3.14.7: `uv run pytest -q` (8 passed); Linux (6 passed, Tk tests skipped because Linux Tk is absent). Ruff check and format passed.
+- Hidden real Tk widgets verify controls, clipboard, topmost, continuation, reset, newline, and responsiveness during a 3 s native sleep.
+- Actual Windows screenshot: `docs/pycalc-windows.png`, captured through PowerShell PrintWindow with DPI awareness at the requested 420x560 logical size.
+- Per owner override, visual judgement, resizing feel, keyboard integration and double-click remain in the delivery task manual checklist.

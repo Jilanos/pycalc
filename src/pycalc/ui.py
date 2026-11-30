@@ -1,0 +1,162 @@
+"""Small asynchronous CustomTkinter console."""
+
+import json
+import queue
+import threading
+import tkinter as tk
+from importlib.resources import files
+
+import customtkinter as ctk
+
+from pycalc.engine import Session
+
+COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="utf-8"))
+
+
+class Calculator(ctk.CTk):
+    def __init__(self):
+        ctk.set_appearance_mode("dark")
+        super().__init__()
+        self.title(COPY["app_title"])
+        self.geometry("420x560")
+        self.minsize(420, 400)
+        self.session = Session()
+        self.busy = False
+        self.more = False
+        self.replies = queue.Queue()
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        font = ("Consolas", 14)
+        self.output = ctk.CTkTextbox(self, font=font, wrap="word")
+        self.output.grid(row=0, column=0, sticky="nsew", padx=12, pady=(12, 6))
+        for tag, color in (
+            ("input", "#94bfff"),
+            ("result", "#d6f5dc"),
+            ("error", "#ff9797"),
+        ):
+            self.output.tag_config(tag, foreground=color)
+        self.append(COPY["console_welcome"], "result")
+        self.prompt = ctk.CTkLabel(self, text=">>>", anchor="w", font=font)
+        self.prompt.grid(row=1, column=0, sticky="ew", padx=14)
+        self.input = ctk.CTkTextbox(self, height=90, font=font, wrap="none")
+        self.input.grid(row=2, column=0, sticky="ew", padx=12, pady=(0, 6))
+        self.input.bind("<Return>", self.on_enter)
+        self.input.bind("<Shift-Return>", self.on_newline)
+        self.input.bind("<Control-c>", self.on_ctrl_c)
+        controls = ctk.CTkFrame(self, fg_color="transparent")
+        controls.grid(row=3, column=0, sticky="ew", padx=12)
+        controls.grid_columnconfigure((0, 1, 2, 3), weight=1)
+        self.clear_button = ctk.CTkButton(
+            controls, text=COPY["action_clear"], width=70, command=self.clear
+        )
+        self.copy_button = ctk.CTkButton(
+            controls, text=COPY["action_copy"], width=95, command=self.copy_result
+        )
+        self.reset_button = ctk.CTkButton(
+            controls, text=COPY["action_reset"], width=70, command=self.reset
+        )
+        self.stop_button = ctk.CTkButton(
+            controls,
+            text=COPY["action_interrupt"],
+            width=60,
+            command=self.session.interrupt,
+            state="disabled",
+        )
+        for column, button in enumerate(
+            (self.clear_button, self.copy_button, self.reset_button, self.stop_button)
+        ):
+            button.grid(row=0, column=column, padx=2)
+        self.topmost = tk.BooleanVar(value=False)
+        self.top_switch = ctk.CTkSwitch(
+            self,
+            text=COPY["setting_topmost"],
+            variable=self.topmost,
+            command=self.apply_topmost,
+        )
+        self.top_switch.grid(row=4, column=0, sticky="w", padx=14, pady=10)
+        self.status = ctk.CTkLabel(self, text=COPY["state_ready"], anchor="w")
+        self.status.grid(row=5, column=0, sticky="ew", padx=12, pady=(0, 8))
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.after(30, self.poll)
+        self.after(100, self.input.focus_set)
+
+    def append(self, text, tag):
+        self.output.configure(state="normal")
+        self.output.insert("end", text, tag)
+        self.output.see("end")
+        self.output.configure(state="disabled")
+
+    def clear(self):
+        self.output.configure(state="normal")
+        self.output.delete("1.0", "end")
+        self.output.configure(state="disabled")
+
+    def copy_result(self):
+        if self.session.last_result is not None:
+            try:
+                self.clipboard_clear()
+                self.clipboard_append(self.session.last_result)
+                self.status.configure(text=COPY["state_clipboard"])
+            except tk.TclError:
+                self.status.configure(text=COPY["state_clipboard_error"])
+
+    def reset(self):
+        if not self.busy:
+            self.session.reset()
+            self.more = False
+            self.prompt.configure(text=">>>")
+            self.status.configure(text=COPY["state_reset"])
+
+    def apply_topmost(self):
+        self.attributes("-topmost", self.topmost.get())
+
+    def on_newline(self, event=None):
+        self.input.insert("insert", "\n")
+        return "break"
+
+    def on_ctrl_c(self, event=None):
+        if self.busy:
+            self.session.interrupt()
+            return "break"
+        return None
+
+    def on_enter(self, event=None):
+        if self.busy:
+            return "break"
+        source = self.input.get("1.0", "end-1c")
+        self.input.delete("1.0", "end")
+        self.append(("... " if self.more else ">>> ") + source + "\n", "input")
+        self.busy = True
+        self.input.configure(state="disabled")
+        self.reset_button.configure(state="disabled")
+        self.stop_button.configure(state="normal")
+        self.status.configure(text=COPY["state_busy"])
+        threading.Thread(target=self.evaluate, args=(source,), daemon=True).start()
+        return "break"
+
+    def evaluate(self, source):
+        self.replies.put(self.session.push(source))
+
+    def poll(self):
+        try:
+            reply = self.replies.get_nowait()
+        except queue.Empty:
+            pass
+        else:
+            self.more = reply.more
+            self.append(reply.output, "result")
+            self.append(reply.error, "error")
+            self.prompt.configure(text="..." if self.more else ">>>")
+            self.busy = False
+            self.input.configure(state="normal")
+            self.reset_button.configure(state="normal")
+            self.stop_button.configure(state="disabled")
+            self.status.configure(
+                text=COPY["state_more" if self.more else "state_ready"]
+            )
+            self.input.focus_set()
+        self.after(30, self.poll)
+
+    def close(self):
+        self.session.interrupt()
+        self.destroy()

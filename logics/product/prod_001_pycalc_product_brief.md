@@ -1,11 +1,12 @@
 ## prod_001_pycalc_product_brief - PyCalc product brief
 > Date: 2026-11-30
-> Status: Proposed
+> Status: Settled
 > Related request: `req_000_pycalc_python_console_calculator_as_a_windows_exe`
-> Related backlog: `item_001_repository_skeleton_with_uv_ruff_and_pytest`, `item_002_interpreter_core_with_python_console_semantics`, `item_003_customtkinter_calculator_window`, `item_004_input_history_and_settings_persistence`, `item_005_windows_exe_build_and_smoke_test`, `item_006_readme_and_usage_guide`
+> Related backlog: `item_001_repository_skeleton_with_uv_ruff_and_pytest`
 > Related task: `task_001_deliver_pycalc_v1`
 > Related architecture: (none yet)
 > Reminder: Update status, linked refs, scope, decisions, success signals, and open questions when you edit this doc.
+> Indicators reviewed: 2026-11-30 15:41:55
 
 # Overview
 A pocket Python console for quick engineering calculations, as a double-clickable Windows app.
@@ -21,17 +22,32 @@ A pocket Python console for quick engineering calculations, as a double-clickabl
 - macOS or Linux packages.
 
 # Scope and guardrails
-- In: scaffolded request, product, backlog, orchestration task, validation, and handoff context.
-- Out: unrelated workflow docs and implementation of generated tasks.
+- In: trusted Python console, small dark window, persistent input history/settings, locally built Windows exe and usage guide.
+- Out: runtime package installation, plotting, signing, installer and automatic updates.
 
 # Key product decisions
-- Use structured input as the source of truth for generated docs.
-- Keep generated write paths local and repo-bounded.
+- InteractiveConsole preserves Python semantics; worker evaluation keeps Tk responsive.
+- Five-second cooperative tracing interrupts Python bytecode. Native blocking calls must return first.
+- Persist inputs and window settings in AppData; variables remain session-local.
+- Windows Python 3.14 builds a PyInstaller onefile/windowed executable. No push or publication.
+- Owner accepts automated GUI proof plus a short remaining manual checklist.
 
 # Success signals
-- Generated docs pass lint and audit without broad manual rewrites.
-- Context-pack output can be handed to an implementation agent directly.
+- Linux core tests and real Windows widget tests pass with Ruff.
+- Frozen exe calculates the expected value and starts with Python absent from PATH.
+- Screenshot, binary size, startup timings and smoke evidence are recorded in docs.
+
+# Delivery overview
+```mermaid
+flowchart LR
+    Input[Python input] --> Worker[Console worker]
+    Worker --> Output[Coloured output]
+    Input --> History[AppData history]
+    Settings[Window settings] --> AppData[AppData JSON]
+    Source[Python source] --> Build[Windows PyInstaller]
+    Build --> Exe[PyCalc exe]
+```
 
 # References
-- Product back-reference: `req_000_pycalc_python_console_calculator_as_a_windows_exe`
+- Product back-reference: `item_001_repository_skeleton_with_uv_ruff_and_pytest`
 - Task back-reference: `task_001_deliver_pycalc_v1`

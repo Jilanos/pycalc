@@ -8,7 +8,7 @@
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:26:46
+> Indicators reviewed: 2026-11-30 15:41:56
 > Owner: Paul
 
 # AI Context
@@ -55,3 +55,9 @@
 - Windows commands executed through `cmd.exe /c` after copying pyproject, lockfile, source and tests to the Windows build folder.
 - The subprocess test imports the installed package outside the checkout and verifies headless module startup.
 - `customtkinter` is locked as a runtime dependency; application entry point remains a placeholder within this slice scope.
+
+# Tasks
+- `task_001_deliver_pycalc_v1`
+
+# Notes
+- Task `task_001_deliver_pycalc_v1` was finished via `logics-manager flow finish task` on 2026-11-30.

@@ -7,6 +7,7 @@
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence and linked backlog/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 15:41:55
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)

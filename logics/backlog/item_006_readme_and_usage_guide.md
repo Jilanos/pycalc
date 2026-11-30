@@ -8,7 +8,7 @@
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:39:58
+> Indicators reviewed: 2026-11-30 15:41:56
 > Owner: Paul
 
 # AI Context
@@ -53,3 +53,9 @@
 # Validation
 - 2026-11-30: README checked against shipped key bindings, store paths, timeout behavior, headless arguments and Windows build scripts. Screenshot and JSON/log evidence links resolve.
 - Documents install-free use, block entry, all controls, preloaded modules, persistence, limits, WSL rebuild, smoke checks and actual measurements. French delivery report updated in place at `logics/report-v1.md`.
+
+# Tasks
+- `task_001_deliver_pycalc_v1`
+
+# Notes
+- Task `task_001_deliver_pycalc_v1` was finished via `logics-manager flow finish task` on 2026-11-30.

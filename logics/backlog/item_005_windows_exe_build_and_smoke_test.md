@@ -8,7 +8,7 @@
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:35:36
+> Indicators reviewed: 2026-11-30 15:41:56
 > Owner: Paul
 
 # AI Context
@@ -56,3 +56,9 @@
 - Smoke passed with Python removed from PATH: `--eval "sqrt(2)*pi"` returned `4.442882938158366` through inherited stdout and UTF-8 result file; divide-by-zero returned exit 1; real GUI launched, closed cleanly and saved settings.
 - Evidence: `docs/build-windows.json`, `docs/build-windows.log`. Final Windows source suite: 14 passed; Linux: 11 passed (Tk skipped). Ruff and shell syntax passed.
 - Fresh checkout build provisions Windows uv if missing, syncs all locked groups, tests and builds on the Windows filesystem, then copies the binary back to this checkout. No remote or publication is configured.
+
+# Tasks
+- `task_001_deliver_pycalc_v1`
+
+# Notes
+- Task `task_001_deliver_pycalc_v1` was finished via `logics-manager flow finish task` on 2026-11-30.

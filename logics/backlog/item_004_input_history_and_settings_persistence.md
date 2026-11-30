@@ -8,7 +8,7 @@
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:33:37
+> Indicators reviewed: 2026-11-30 15:41:56
 > Owner: Paul
 
 # AI Context
@@ -55,3 +55,9 @@
 - Save/reload, 500-entry cap, duplicates, draft restoration, invalid JSON/UTF-8/types, geometry validation, AppData/XDG paths, real widget history and settings reopening are covered.
 - Windows can adjust the requested window position during mapping; tests persist the actual resulting geometry. Paul will confirm placement visually.
 - Variables deliberately do not persist; file replacement is atomic and storage failures do not prevent use or closing.
+
+# Tasks
+- `task_001_deliver_pycalc_v1`
+
+# Notes
+- Task `task_001_deliver_pycalc_v1` was finished via `logics-manager flow finish task` on 2026-11-30.

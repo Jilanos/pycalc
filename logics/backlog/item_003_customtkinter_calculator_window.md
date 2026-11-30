@@ -8,7 +8,7 @@
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
-> Indicators reviewed: 2026-11-30 15:30:38
+> Indicators reviewed: 2026-11-30 15:41:56
 > Owner: Paul
 
 # AI Context
@@ -55,3 +55,9 @@
 - Hidden real Tk widgets verify controls, clipboard, topmost, continuation, reset, newline, and responsiveness during a 3 s native sleep.
 - Actual Windows screenshot: `docs/pycalc-windows.png`, captured through PowerShell PrintWindow with DPI awareness at the requested 420x560 logical size.
 - Per owner override, visual judgement, resizing feel, keyboard integration and double-click remain in the delivery task manual checklist.
+
+# Tasks
+- `task_001_deliver_pycalc_v1`
+
+# Notes
+- Task `task_001_deliver_pycalc_v1` was finished via `logics-manager flow finish task` on 2026-11-30.

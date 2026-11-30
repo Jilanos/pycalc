@@ -1,7 +1,7 @@
 ## task_001_deliver_pycalc_v1 - Deliver PyCalc v1
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: In progress
+> Status: Done
 > Understanding: 100%
 > Confidence: 95%
 > Progress: 100%
@@ -9,16 +9,16 @@
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
 > Owner: Paul
-> Indicators reviewed: 2026-11-30 15:41:16
+> Indicators reviewed: 2026-11-30 15:41:55
 
 # AI Context
-- Summary: Deliver six ordered slices, committing each validated item.
+- Summary: Delivered all six slices with Windows executable evidence and explicit remaining visual checks.
 - Keywords: deliver, pycalc
-- Use when: Continuing PyCalc v1 delivery from the next Ready backlog item.
+- Use when: Checking v1 delivery proof or running the remaining manual checks.
 - Skip when: Working on unrelated features.
 
 # Context
-- Orchestrate the scaffolded request chain and keep sibling implementation slices linked.
+- Delivered the scaffolded request chain in order with one local commit per item.
 
 # Plan
 - [x] 1. Item 1: skeleton and tooling.
@@ -62,11 +62,19 @@
 - Item 001, 2026-11-30: `uv sync --locked --all-groups`, `uv run pytest` (1 passed), `uv run ruff check` and `uv run ruff format --check` passed on Linux Python 3.14.4.
 - Same checks passed through `cmd.exe /c` in the Windows build folder with Windows Python 3.14.7 (1 test passed).
 - The package test starts `python -m pycalc` outside the repository without a display.
+- command: `uv run pytest -q; uv run ruff check; uv run ruff format --check; bash scripts/build-windows.sh; Windows uv run pytest -q` | result: passed | date: 2026-11-30 | note: Linux: 11 passed, Tk skipped; Windows: 14 passed. Frozen smoke result 4.442882938158366, no Python on PATH, GUI start/close passed. docs/build-windows.json records size/hash/timings. Visual checks remain per owner authorization.
+- Finish workflow executed on 2026-11-30.
+- Linked backlog/request close verification passed.
 
 # Report
+- All items delivered: ca45dac (001), e5c6d06 (002), fd96f42 (003), 4b59bdc (004), db24f92 (005), 7eaa71a (006).
+- French delivery report: `logics/report-v1.md`; usage: `README.md`.
 - Item 001 delivered: src-layout package, placeholder module/console entry point, locked CustomTkinter dependency, pytest and Ruff tooling.
 - Owner override 2026-11-30: deliver remaining slices consecutively, committing each.
 - Windows build copy: `C:\Users\Paul\dev\pycalc-build`; final binary also at `dist/PyCalc.exe`.
+- Finished on 2026-11-30.
+- Linked backlog item(s): `item_001_repository_skeleton_with_uv_ruff_and_pytest`, `item_002_interpreter_core_with_python_console_semantics`, `item_003_customtkinter_calculator_window`, `item_004_input_history_and_settings_persistence`, `item_005_windows_exe_build_and_smoke_test`, `item_006_readme_and_usage_guide`
+- Related request(s): `req_000_pycalc_python_console_calculator_as_a_windows_exe`
 
 # Manual checks for Paul
 Owner-authorized automation substitutes for visual checks during delivery. The following remain manual:

@@ -141,33 +141,48 @@ def test_theme_image_has_resolution_for_dpi(app, scale):
         ctk.set_widget_scaling(1.0)
 
 
-def test_help_search_insert_and_toggle(app):
+def test_commands_cached_sections_insert_and_toggle(app):
     app.deiconify()
     app.geometry("420x560")
     app.update()
     app.help_button.invoke()
     app.update()
-    assert app.help_panel is not None
+    panel = app.help_panel
+    assert app.help_visible
     assert app.geometry().startswith("770x560")
-    app.help_search.insert(0, "ASIN")
-    app.render_help()
-    assert len(app.help_matches) == 1
-    entry = app.help_matches[0]
-    app.input.insert("1.0", "old draft")
-    app.insert_help(entry)
-    assert app.input.get("1.0", "end-1c") == entry["example"]
+    assert app.help_button.cget("text") == "Usual commands"
+    assert not hasattr(app, "help_search")
+    assert len(panel.cards) == 39
+    assert [s["open"] for s in panel.sections] == [True] + [False] * 10
+    section = panel.sections[1]
+    section["header"].invoke()
+    app.update()
+    assert section["body"].winfo_ismapped()
+    card = section["cards"][0]
+    card.labels[0].event_generate("<Button-1>")
+    assert app.input.get("1.0", "end-1c") == "sqrt(81)"
     app.busy = True
     app.insert_help({"example": "ignored"})
-    assert app.input.get("1.0", "end-1c") == entry["example"]
+    assert app.input.get("1.0", "end-1c") == "sqrt(81)"
     app.busy = False
-    app.help_search.delete(0, "end")
-    app.help_search.insert(0, "no such topic")
-    app.render_help()
-    assert app.help_matches == []
+    identities = [str(card) for card in panel.cards]
     app.event_generate("<F1>")
     app.update()
-    assert app.help_panel is None
+    assert not app.help_visible
     assert app.geometry().startswith("420x560")
+    app.help_button.invoke()
+    app.update()
+    assert app.help_panel is panel
+    assert [str(card) for card in panel.cards] == identities
+    assert section["open"]
+    app.geometry("1120x560")
+    app.update()
+    assert panel.columns == 2
+    for card in panel.sections[0]["cards"]:
+        assert card.winfo_x() + card.winfo_width() <= card.master.winfo_width()
+    app.theme.set("light")
+    app.apply_theme()
+    assert panel.cards[0].labels[0].cget("fg") == "#243247"
 
 
 def test_pills_layout_focus_tooltip_and_stop(app):

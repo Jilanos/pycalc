@@ -7,6 +7,19 @@ from PIL import Image, ImageDraw
 SCALE = 6
 
 
+def chevron(expanded, color):
+    image = Image.new("RGBA", (16 * SCALE, 16 * SCALE))
+    draw = ImageDraw.Draw(image)
+    points = [(4, 6), (8, 10), (12, 6)] if expanded else [(6, 4), (10, 8), (6, 12)]
+    draw.line(
+        [(x * SCALE, y * SCALE) for x, y in points],
+        fill=color,
+        width=2 * SCALE,
+        joint="curve",
+    )
+    return image
+
+
 def theme_track(dark):
     """Draw both symbols inside a 72x34 track; the active one has a thumb."""
     image = Image.new("RGBA", (72 * SCALE, 34 * SCALE))

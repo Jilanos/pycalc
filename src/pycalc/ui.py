@@ -9,6 +9,7 @@ from importlib.resources import files
 
 import customtkinter as ctk
 
+from pycalc.commands import CommandsPanel
 from pycalc.engine import Session
 from pycalc.storage import Store
 from pycalc.widgets import PillButton, ThemeSlider
@@ -19,13 +20,6 @@ COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="u
 HELP_ENTRIES = json.loads(
     files("pycalc").joinpath("help_entries.json").read_text(encoding="utf-8")
 )
-
-
-def search_help(query):
-    query = query.strip().casefold()
-    return [
-        entry for entry in HELP_ENTRIES if query in " ".join(entry.values()).casefold()
-    ]
 
 
 class Calculator(ctk.CTk):
@@ -54,10 +48,12 @@ class Calculator(ctk.CTk):
         )
         self.theme_switch.pack(side="left")
         self.help_button = ctk.CTkButton(
-            self.header, text=COPY["action_help"], width=92, command=self.toggle_help
+            self.header, text=COPY["action_help"], width=164, command=self.toggle_help
         )
         self.help_button.pack(side="right")
         self.help_panel = None
+        self.help_visible = False
+        self.bind("<Configure>", self.position_panel, add="+")
         self.bind("<F1>", self.toggle_help)
         font = ("Consolas", 14)
         self.output = ctk.CTkTextbox(self, font=font, wrap="word")
@@ -149,74 +145,53 @@ class Calculator(ctk.CTk):
             )
 
     def toggle_help(self, event=None):
-        if self.help_panel is not None:
+        if self.help_visible:
+            self.help_visible = False
+            self.grid_columnconfigure(0, weight=1, minsize=0)
             self.minsize(420, 400)
-            self.help_panel.destroy()
-            self.help_panel = None
             self.geometry(self.resized_geometry(-350))
+            self.position_panel()
             self.input.focus_set()
         else:
+            if self.help_panel is None:
+                self.help_panel = CommandsPanel(
+                    self, entries=HELP_ENTRIES, copy=COPY, insert=self.insert_help
+                )
+            console_width = int(self.geometry().split("x")[0])
+            self.grid_columnconfigure(
+                0, weight=0, minsize=self._apply_window_scaling(console_width)
+            )
+            self.console_width = console_width
             self.geometry(self.resized_geometry(350))
-            self.help_panel = ctk.CTkFrame(self, width=338)
-            self.help_panel.grid(
-                row=0, column=1, rowspan=7, sticky="nsew", padx=(0, 12), pady=10
+            # Keep card windows mapped outside the parent when closed. Remapping
+            # the whole native child tree costs another Windows paint cycle.
+            self.help_panel.configure(
+                height=self._reverse_window_scaling(self.winfo_height()) - 20
             )
-            self.help_panel.grid_columnconfigure(0, weight=1)
-            self.help_panel.grid_rowconfigure(3, weight=1)
-            ctk.CTkLabel(
-                self.help_panel, text=COPY["help_title"], font=("Segoe UI", 18, "bold")
-            ).grid(row=0, column=0, padx=12, pady=8, sticky="w")
-            self.help_search = ctk.CTkEntry(
-                self.help_panel, placeholder_text=COPY["help_search"]
-            )
-            self.help_search.grid(row=1, column=0, sticky="ew", padx=12)
-            self.help_search.bind("<KeyRelease>", self.render_help)
-            ctk.CTkLabel(self.help_panel, text=COPY["help_hint"], wraplength=300).grid(
-                row=2, column=0, padx=12, pady=4
-            )
-            self.help_list = ctk.CTkScrollableFrame(self.help_panel, width=310)
-            self.help_list.grid(row=3, column=0, sticky="nsew", padx=8, pady=(0, 8))
-            self.help_list.grid_columnconfigure(0, weight=1)
-            self.render_help()
-            self.help_search.focus_set()
+            self.help_panel.place(x=console_width, y=10)
+            self.help_visible = True
+            self.help_panel.sections[0]["header"]._canvas.focus_set()
             self.minsize(770, 400)
-        if self.help_panel is None:
-            self.minsize(420, 400)
         return "break"
 
-    def render_help(self, event=None):
-        for widget in self.help_list.winfo_children():
-            widget.destroy()
-        section = None
-        self.help_matches = search_help(self.help_search.get())
-        row = 0
-        for entry in self.help_matches:
-            if section != entry["section"]:
-                section = entry["section"]
-                ctk.CTkLabel(
-                    self.help_list, text=section, font=("Segoe UI", 14, "bold")
-                ).grid(row=row, column=0, sticky="w", pady=(8, 2))
-                row += 1
-            button = ctk.CTkButton(
-                self.help_list,
-                text=entry["syntax"],
-                anchor="w",
-                command=lambda e=entry: self.insert_help(e),
-            )
-            button.grid(row=row, column=0, sticky="ew", pady=(4, 0))
-            description = entry["explanation"] + "\n" + entry["example"]
-            label = ctk.CTkLabel(
-                self.help_list,
-                text=description,
-                justify="left",
-                anchor="w",
-                wraplength=290,
-            )
-            label.grid(row=row + 1, column=0, sticky="ew", pady=(0, 6))
-            label.bind("<Button-1>", lambda event, e=entry: self.insert_help(e))
-            row += 2
-        if not self.help_matches:
-            ctk.CTkLabel(self.help_list, text=COPY["help_empty"]).grid(row=0, column=0)
+    def position_panel(self, event=None):
+        if event is not None and event.widget is not self:
+            return
+        if self.help_panel is None:
+            return
+        width = self._reverse_window_scaling(self.winfo_width())
+        height = self._reverse_window_scaling(self.winfo_height()) - 20
+        panel_width = (
+            max(338, width - self.console_width - 12) if self.help_visible else 338
+        )
+        if (self.help_panel.cget("width"), self.help_panel.cget("height")) != (
+            panel_width,
+            height,
+        ):
+            self.help_panel.configure(width=panel_width, height=height)
+        self.help_panel.place(
+            x=self.console_width if self.help_visible else width + 12, y=10
+        )
 
     def insert_help(self, entry):
         if not self.busy:
@@ -235,6 +210,8 @@ class Calculator(ctk.CTk):
             if self.theme.get() == "light"
             else ("#94bfff", "#d6f5dc", "#ff9797")
         )
+        if self.help_panel is not None:
+            self.help_panel.update_colors()
         for tag, color in zip(("input", "result", "error"), colors, strict=True):
             self.output.tag_config(tag, foreground=color)
 
@@ -341,16 +318,14 @@ class Calculator(ctk.CTk):
         )
 
     def closed_panel_geometry(self):
-        return (
-            self.geometry() if self.help_panel is None else self.resized_geometry(-350)
-        )
+        return self.geometry() if not self.help_visible else self.resized_geometry(-350)
 
     def close(self):
         self.session.interrupt()
         try:
             self.store.save_history(self.history)
             self.store.save_settings(
-                self.geometry(), self.topmost.get(), self.theme.get()
+                self.closed_panel_geometry(), self.topmost.get(), self.theme.get()
             )
         except OSError:
             pass  # Closing must remain possible on a read-only filesystem.

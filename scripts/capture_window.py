@@ -17,6 +17,7 @@ parser.add_argument("--help-panel", action="store_true")
 parser.add_argument("--output", default="docs/pycalc-windows.png")
 parser.add_argument("--scale", type=float, choices=(1.0, 1.5))
 parser.add_argument("--width", type=int, default=420)
+parser.add_argument("--panel-width", type=int, default=350)
 args = parser.parse_args()
 if args.scale:
     # Reproducible physical 100/150% captures, independent of the host monitor.
@@ -71,6 +72,7 @@ def capture():
 def prepare():
     if args.help_panel:
         app.toggle_help()
+        app.geometry(f"{args.width + args.panel_width}x560+20+20")
     app.after(1500, capture)
 
 

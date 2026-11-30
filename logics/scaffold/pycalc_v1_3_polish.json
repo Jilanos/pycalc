@@ -1,0 +1,77 @@
+{
+  "title": "PyCalc v1.3 visual polish and Windows release",
+  "references": [
+    "src/pycalc/commands.py",
+    "scripts/capture-window.ps1",
+    "scripts/build-windows.sh"
+  ],
+  "request": {
+    "complexity": "Medium",
+    "theme": "Desktop polish",
+    "needs": [
+      "Deliver the owner-approved overnight polish and publish v1.3.0."
+    ],
+    "context": [
+      "Preserve v1 to v1.2 workflow history. One sequential task covers the full authorized release.",
+      "Keep the cached canvas renderer and measure warm open latency including layout and paint."
+    ],
+    "acceptance_criteria": [
+      "AC1: Section headers and expanded cards have DPI-aware 8px corners in both themes; warm panel opens measure below 100ms on Windows with raw evidence in docs/.",
+      "AC2: Three vector calculator-and-chevron icons have matching PNG previews and multi-size ICO files; the selected icon appears in the window, executable and installed shortcut.",
+      "AC3: Four visually inspected Windows client-area captures cover light/dark and narrow/wide open panels without black bands; an English user README covers installation, examples, shortcuts, commands and FAQ.",
+      "AC4: Windows executable passes tests and frozen smoke, local Start menu install is refreshed, branch rebases on origin/main and v1.3.0 publishes with PyCalc.exe."
+    ]
+  },
+  "product": {
+    "title": "PyCalc v1.3 polish brief",
+    "overview": "A crisp pocket Python calculator ready to download and launch.",
+    "goals": [
+      "Readable rounded commands, recognizable icon and clear user onboarding."
+    ],
+    "non_goals": [
+      "New calculation features or runtime dependencies."
+    ]
+  },
+  "backlog_items": [
+    {
+      "title": "Polish and release PyCalc v1.3",
+      "complexity": "Medium",
+      "theme": "Desktop polish",
+      "request_acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4"
+      ],
+      "problem": [
+        "Corners, icon, captures and README need a coherent release polish."
+      ],
+      "scope_in": [
+        "Rounded cached canvas items, logo variants, client captures, README, Windows build/install and GitHub release."
+      ],
+      "scope_out": [
+        "Calculation engine changes, old workflow history."
+      ],
+      "acceptance_criteria": [
+        "AC1: Section headers and expanded cards have DPI-aware 8px corners in both themes; warm panel opens measure below 100ms on Windows with raw evidence in docs/.",
+        "AC2: Three vector calculator-and-chevron icons have matching PNG previews and multi-size ICO files; the selected icon appears in the window, executable and installed shortcut.",
+        "AC3: Four visually inspected Windows client-area captures cover light/dark and narrow/wide open panels without black bands; an English user README covers installation, examples, shortcuts, commands and FAQ.",
+        "AC4: Windows executable passes tests and frozen smoke, local Start menu install is refreshed, branch rebases on origin/main and v1.3.0 publishes with PyCalc.exe."
+      ]
+    }
+  ],
+  "orchestration_task": {
+    "title": "Deliver PyCalc v1.3",
+    "plan": [
+      "Implement rounded cards, vector icon variants and client capture fix.",
+      "Build Windows, measure latency, capture and inspect all visuals.",
+      "Refresh install and user docs, validate and commit.",
+      "Rebase, push main and publish v1.3.0 executable."
+    ]
+  },
+  "context_pack": {
+    "out": "logics/context-packs/pycalc_v1_3_polish.json",
+    "mode": "summary-only",
+    "profile": "normal"
+  }
+}

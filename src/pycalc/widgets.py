@@ -1,6 +1,65 @@
 """Keyboard-accessible outline action button with a delayed tooltip."""
 
 import customtkinter as ctk
+from PIL import Image, ImageTk
+
+from pycalc.icons import theme_track
+
+
+class WindowImage(ctk.CTkImage):
+    """Keep each DPI image in its owning Tcl interpreter, including restarts."""
+
+    def __init__(self, master, **kwargs):
+        self.master = master
+        self.photos = {}
+        super().__init__(**kwargs)
+
+    def create_scaled_photo_image(self, widget_scaling, appearance_mode):
+        size = tuple(round(v * widget_scaling) for v in self.cget("size"))
+        key = (size, appearance_mode)
+        if key not in self.photos:
+            source = self.cget(appearance_mode + "_image")
+            self.photos[key] = ImageTk.PhotoImage(
+                source.resize(size, Image.Resampling.LANCZOS), master=self.master
+            )
+        return self.photos[key]
+
+
+class ThemeSlider(ctk.CTkButton):
+    """A focusable theme track with no font-dependent symbols."""
+
+    def __init__(self, master, *, variable, command):
+        self.variable = variable
+        self.changed = command
+        self.track_image = WindowImage(
+            master,
+            light_image=theme_track(False),
+            dark_image=theme_track(True),
+            size=(72, 34),
+        )
+        super().__init__(
+            master,
+            text="",
+            image=self.track_image,
+            width=72,
+            height=34,
+            corner_radius=17,
+            border_width=0,
+            fg_color="transparent",
+            hover_color=("#cbd5e1", "#40516a"),
+            command=self.toggle,
+        )
+        self._canvas.configure(takefocus=1)
+        self._canvas.bind("<space>", self.toggle)
+        self._canvas.bind("<Return>", self.toggle)
+        self._canvas.bind("<FocusIn>", lambda e: self.configure(border_width=2))
+        self._canvas.bind("<FocusOut>", lambda e: self.configure(border_width=0))
+        self.configure(border_color=("#145bb4", "#94bfff"))
+
+    def toggle(self, event=None):
+        self.variable.set("light" if self.variable.get() == "dark" else "dark")
+        self.changed()
+        return "break"
 
 
 class PillButton(ctk.CTkButton):

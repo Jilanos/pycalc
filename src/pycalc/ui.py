@@ -11,7 +11,7 @@ import customtkinter as ctk
 
 from pycalc.engine import Session
 from pycalc.storage import Store
-from pycalc.widgets import PillButton
+from pycalc.widgets import PillButton, ThemeSlider
 
 COPY = json.loads(files("pycalc").joinpath("i18n/en.json").read_text(encoding="utf-8"))
 
@@ -47,17 +47,12 @@ class Calculator(ctk.CTk):
         self.header = ctk.CTkFrame(self, fg_color="transparent")
         self.header.grid(row=0, column=0, sticky="ew", padx=14, pady=(10, 0))
         self.theme = tk.StringVar(value=settings.get("theme", "dark"))
-        self.theme_switch = ctk.CTkSwitch(
+        self.theme_switch = ThemeSlider(
             self.header,
-            text="☀  /  ☾",
             variable=self.theme,
-            onvalue="dark",
-            offvalue="light",
             command=self.apply_theme,
         )
         self.theme_switch.pack(side="left")
-        self.theme_switch._canvas.configure(takefocus=1)
-        self.theme_switch._canvas.bind("<space>", self.toggle_theme)
         self.help_button = ctk.CTkButton(
             self.header, text=COPY["action_help"], width=92, command=self.toggle_help
         )

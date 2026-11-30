@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import customtkinter as ctk
+
 from pycalc.storage import Store
 from pycalc.ui import Calculator
 
@@ -13,12 +15,20 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--theme", choices=("light", "dark"), default="dark")
 parser.add_argument("--help-panel", action="store_true")
 parser.add_argument("--output", default="docs/pycalc-windows.png")
+parser.add_argument("--scale", type=float, choices=(1.0, 1.5))
+parser.add_argument("--width", type=int, default=420)
 args = parser.parse_args()
+if args.scale:
+    # Reproducible physical 100/150% captures, independent of the host monitor.
+    ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    ctk.deactivate_automatic_dpi_awareness()
+    ctk.set_widget_scaling(args.scale)
+    ctk.set_window_scaling(args.scale)
 temporary = tempfile.TemporaryDirectory(prefix="pycalc-capture-")
 app = Calculator(store=Store(temporary.name))
 app.theme.set(args.theme)
 app.apply_theme()
-app.geometry("420x560+100+100")
+app.geometry(f"{args.width}x560+20+20")
 app.append(">>> sqrt(2)*pi\n", "input")
 app.append("4.442882938158366\n", "result")
 app.append(">>> voltage = 48\n>>> current = 12.5\n>>> voltage * current\n", "input")

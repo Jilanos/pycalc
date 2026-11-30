@@ -1,16 +1,17 @@
 ## item_011_crisp_large_sun_and_moon_theme_slider - Crisp large sun and moon theme slider
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
+> Status: Done
 > Understanding: 90%
-> Confidence: 85%
-> Progress: 0%
+> Confidence: 95%
+> Progress: 100%
 > Complexity: Low
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 16:48:42
 
 # AI Context
-- Summary: (unfilled: replace before this doc is used)
+- Summary: Deliver and verify the DPI-aware theme slider.
 - Keywords: crisp, large, sun, moon, theme, slider
 - Use when: (unfilled: replace before this doc is used)
 - Skip when: (unfilled: replace before this doc is used)
@@ -48,3 +49,7 @@
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 
+# Delivery
+- 72x34 track with both sun and moon inside, rendered from geometric shapes at 6x resolution and resized with Lanczos through CTkImage. Explicit Pillow dependency. Click, Space, Return and persisted theme retained.
+- Windows Python 3.14: 59 tests passed; Linux: 51 passed, Tk unavailable. Ruff check/format passed. Restart tests exercise separate Tcl image ownership.
+- Visual review: docs/v1.2-slider-{light,dark}-{100,150}.png. Symbols are smooth, centered inside the thumb/track, with clear contrast and no font glyphs. The old action buttons and separate status row remain for item 013. Capture uses explicit DPI awareness to avoid bitmap virtualization.

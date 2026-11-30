@@ -7,11 +7,13 @@ public class WindowCapture {
     [StructLayout(LayoutKind.Sequential)]
     public struct Rect { public int Left, Top, Right, Bottom; }
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint flags);
 }
 '@
 [void][WindowCapture]::SetProcessDPIAware()
+[void][WindowCapture]::SetThreadDpiAwarenessContext([IntPtr](-4))
 $r = New-Object WindowCapture+Rect
 [void][WindowCapture]::GetWindowRect([IntPtr]$Handle, [ref]$r)
 $bmp = New-Object System.Drawing.Bitmap(($r.Right-$r.Left), ($r.Bottom-$r.Top))

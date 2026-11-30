@@ -7,7 +7,7 @@ name = "pycalc"
 version = "1.1.0"
 description = "A pocket Python console for engineering calculations."
 requires-python = ">=3.14"
-dependencies = ["customtkinter>=5.2.2,<6"]
+dependencies = ["customtkinter>=5.2.2,<6", "pillow>=12,<13"]
 
 [project.scripts]
 pycalc = "pycalc.__main__:main"

@@ -1,13 +1,15 @@
 ## task_003_deliver_pycalc_v1_2 - Deliver PyCalc v1.2
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
+> Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 0%
+> Progress: 25%
 > Complexity: Medium
 > Theme: Implementation delivery
 > Reminder: Update status/understanding/confidence/progress and linked request/backlog references when you edit this doc.
+> Owner: Paul
+> Indicators reviewed: 2026-11-30 16:48:42
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -19,7 +21,7 @@
 - Orchestrate the scaffolded request chain and keep sibling implementation slices linked.
 
 # Plan
-- [ ] 1. Theme slider.
+- [x] 1. Theme slider.
 - [ ] 2. Usual commands panel.
 - [ ] 3. Buttons and bottom bar.
 - [ ] 4. Rebuild and docs.
@@ -49,7 +51,7 @@
 - (no validation recorded yet)
 
 # Report
-- Not started.
+- Item 011 delivered: geometric DPI-aware theme slider, tested on Windows and visually checked at 100% and 150%. Owner override authorizes all four items in this run.
 
 # Links
 - Request: `req_002_pycalc_v1_2_crisp_theme_slider_fast_compact_usual_commands_panel_modern_buttons`
@@ -59,4 +61,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

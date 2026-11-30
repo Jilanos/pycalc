@@ -106,10 +106,15 @@ def test_history_and_settings_across_restart(app):
 
 def test_theme_click_keyboard_and_restart(app):
     assert app.theme.get() == "dark"
-    app.theme_switch.toggle()
+    app.theme_switch.invoke()
     assert app.theme.get() == "light"
     assert app.output._textbox.tag_cget("error", "foreground") == "#b42323"
-    app.toggle_theme()
+    app.deiconify()
+    app.update()
+    app.theme_switch._canvas.focus_force()
+    app.update()
+    app.theme_switch._canvas.event_generate("<space>")
+    app.update()
     assert app.theme.get() == "dark"
     app.theme_switch.toggle()
     app.store.save_settings("420x560+0+0", False, app.theme.get())
@@ -118,6 +123,22 @@ def test_theme_click_keyboard_and_restart(app):
         assert other.theme.get() == "light"
     finally:
         other.close()
+
+
+@pytest.mark.parametrize("scale", [1.0, 1.5])
+def test_theme_image_has_resolution_for_dpi(app, scale):
+    import customtkinter as ctk
+
+    try:
+        ctk.set_widget_scaling(scale)
+        app.update()
+        image = app.theme_switch.track_image
+        assert image.cget("size") == (72, 34)
+        for mode in ("light_image", "dark_image"):
+            assert image.cget(mode).width >= 72 * scale
+        assert app.theme_switch.cget("text") == ""
+    finally:
+        ctk.set_widget_scaling(1.0)
 
 
 def test_help_search_insert_and_toggle(app):

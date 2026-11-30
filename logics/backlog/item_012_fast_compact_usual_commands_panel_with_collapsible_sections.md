@@ -1,13 +1,14 @@
 ## item_012_fast_compact_usual_commands_panel_with_collapsible_sections - Fast compact Usual commands panel with collapsible sections
 > From version: 1.0.0
 > Schema version: 1.0
-> Status: Ready
+> Status: In progress
 > Understanding: 90%
 > Confidence: 85%
-> Progress: 0%
+> Progress: 25%
 > Complexity: Medium
 > Theme: Desktop calculator
 > Reminder: Update status/understanding/confidence/progress and linked request/task references when you edit this doc.
+> Indicators reviewed: 2026-11-30 16:48:42
 
 # AI Context
 - Summary: (unfilled: replace before this doc is used)
@@ -47,4 +48,3 @@
 # Executions
 | When | Runner | Run id | Title | State | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-

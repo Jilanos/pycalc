@@ -7,7 +7,8 @@ import tempfile
 from pathlib import Path
 
 HISTORY_LIMIT = 500
-GEOMETRY = re.compile(r"(\d{3,4})x(\d{3,4})([+-]\d{1,5})([+-]\d{1,5})\Z")
+# Tk writes a monitor left of or above the primary one as "+-1500".
+GEOMETRY = re.compile(r"(\d{3,4})x(\d{3,4})([+-]-?\d{1,5})([+-]-?\d{1,5})\Z")
 
 
 def config_dir():

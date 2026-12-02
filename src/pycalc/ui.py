@@ -12,6 +12,7 @@ import customtkinter as ctk
 
 from pycalc.commands import CommandsPanel
 from pycalc.engine import Session
+from pycalc.screen import onscreen_geometry
 from pycalc.storage import Store
 from pycalc.widgets import ActionButton, ThemeSlider
 
@@ -33,7 +34,7 @@ class Calculator(ctk.CTk):
         self.store = store if store is not None else Store()
         self.history = self.store.load_history()
         settings = self.store.load_settings()
-        self.geometry(settings.get("geometry", "420x560"))
+        self.geometry(onscreen_geometry(settings.get("geometry", "420x560"), self))
         self.minsize(420, 400)
         self.session = Session()
         self.busy = False
